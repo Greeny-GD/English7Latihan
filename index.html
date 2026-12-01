@@ -1,0 +1,2617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Quest: PSAS 1 Arena - SMP Kristen Pelangi Kasih Lumajang</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f0f7ff;
+      background-image: radial-gradient(#bae6fd 1.5px, transparent 1.5px), radial-gradient(#ddd6fe 1.5px, #f0f7ff 1.5px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-game {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Gaya Tombol 3D Ceria ala Game Edukasi */
+    .btn-game {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.2);
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      box-shadow: 0 5px 0 #1d4ed8;
+    }
+    .btn-primary:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #1d4ed8;
+    }
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 2px 0 #1d4ed8;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 5px 0 #047857;
+    }
+    .btn-success:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #047857;
+    }
+    .btn-success:active:not(:disabled) {
+      box-shadow: 0 2px 0 #047857;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      box-shadow: 0 5px 0 #b45309;
+    }
+    .btn-amber:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #b45309;
+    }
+    .btn-amber:active:not(:disabled) {
+      box-shadow: 0 2px 0 #b45309;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+      box-shadow: 0 5px 0 #5b21b6;
+    }
+    .btn-purple:hover:not(:disabled) {
+      box-shadow: 0 7px 0 #5b21b6;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-block {
+        display: block !important;
+      }
+      .shadow-xl, .shadow-lg, .shadow-md {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-2 border-sky-200 shadow-sm no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Sekolah -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHomeConfirm()">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white text-2xl shadow-md">
+          🎓
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-800 leading-tight">English Quest: PSAS 1 Arena</h1>
+            <span class="hidden md:inline-block px-2 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-300">Kelas VII</span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium">SMP Kristen Pelangi Kasih Lumajang • TA 2026/2027</p>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- XP Counter Badge -->
+        <div id="headerXpBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-800 font-bold text-sm">
+          <span>⭐</span>
+          <span id="headerXpValue">0 XP</span>
+        </div>
+
+        <!-- Timer Badge (Mode Simulasi) -->
+        <div id="headerTimerBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-2xl bg-rose-50 border-2 border-rose-300 text-rose-700 font-bold text-sm">
+          <span>⏱️</span>
+          <span id="headerTimerValue">60:00</span>
+        </div>
+
+        <!-- Tombol Lihat Kisi-Kisi -->
+        <button onclick="openKisiKisiModal()" class="btn-game px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+          <span>📋</span>
+          <span>Lihat Kisi-Kisi</span>
+        </button>
+
+        <!-- Toggle Audio -->
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Suara Efek Game" class="btn-game p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-700 text-base">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- ==================== VIEW 1: DASHBOARD / LOBBY ==================== -->
+    <section id="dashboardView" class="animate-pop space-y-6">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-10 text-9xl opacity-15 select-none pointer-events-none">🏰</div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs sm:text-sm font-semibold">
+              <span>✨</span>
+              <span>Media Pembelajaran Interaktif (MPI) • 25 Soal Standar PSAS 1</span>
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+              Siap Taklukkan Tantangan Bahasa Inggris Kelas VII?
+            </h2>
+            <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+              Latih kemampuan <em>Reading, Grammar, Vocabulary,</em> dan <em>Writing</em> melalui 3 Peta Misi seru yang disusun 100% sesuai Kisi-Kisi Penilaian Sumatif Akhir Semester (PSAS) 1.
+            </p>
+          </div>
+
+          <!-- Kartu Setup Karakter & Mode -->
+          <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-5 shadow-lg border-2 border-sky-200 space-y-4">
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">1. Nama Petualang (Siswa)</label>
+              <input id="studentNameInput" type="text" placeholder="Ketik namamu di sini..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:outline-none font-semibold text-slate-800 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">2. Pilih Avatar Karakter SMP</label>
+              <div id="avatarSelector" class="grid grid-cols-4 gap-2">
+                <!-- Diisi oleh JS -->
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">3. Pilih Mode Bermain</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="modePracticeBtn" onclick="selectMode('practice')" class="p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-left transition">
+                  <div class="font-bold text-xs sm:text-sm flex items-center gap-1">🧭 Practice Quest</div>
+                  <div class="text-[11px] text-emerald-700 mt-0.5">Cek jawaban langsung, XP & pembahasan</div>
+                </button>
+                <button type="button" id="modeExamBtn" onclick="selectMode('exam')" class="p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 text-left transition">
+                  <div class="font-bold text-xs sm:text-sm flex items-center gap-1">🏆 PSAS Challenge</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Simulasi ujian 60 menit & skor akhir</div>
+                </button>
+              </div>
+            </div>
+
+            <button onclick="startGame(1)" class="w-full btn-game btn-amber text-white font-game font-bold text-base sm:text-lg py-3 rounded-2xl flex items-center justify-center gap-2">
+              <span>🚀</span>
+              <span>MULAI PETUALANGAN (SOAL 1–25)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PETA MISI (3 STAGE) -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xl sm:text-2xl font-bold text-slate-800 flex items-center gap-2">
+            <span>🗺️</span>
+            <span>Peta Misi Belajar (3 Stage Utama)</span>
+          </h3>
+          <span class="text-xs sm:text-sm font-semibold text-slate-500">Klik stage mana saja untuk langsung berlatih per bab!</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Stage 1 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-md hover:shadow-xl transition flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 font-extrabold text-xs">STAGE 1 • 15 SOAL</span>
+                <span id="badgeStage1" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">🔒 Belum Selesai</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-sky-100 flex items-center justify-center text-3xl animate-float">👋</div>
+                <div>
+                  <h4 class="font-game text-lg font-bold text-slate-800">About Me, Hobbies & Friends</h4>
+                  <p class="text-xs text-slate-500 font-semibold">Nomor Soal: 1 – 15</p>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Perkenalan diri, sapaan, waktu & pamitan, hobi & alatnya, ciri fisik, kepribadian, serta penggunaan <em>pronouns</em>.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700">Pilihan Ganda</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">PG Kompleks</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700">Isian & Uraian</span>
+                <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700">Menjodohkan</span>
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <div class="flex justify-between text-xs font-bold text-slate-500">
+                <span>Progres Stage 1</span>
+                <span id="progTextStage1">0 / 15</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progBarStage1" class="h-full bg-sky-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <button onclick="startGame(1)" class="w-full btn-game btn-primary text-white font-bold text-sm py-2.5 rounded-xl mt-2">
+                Masuki Stage 1 →
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage 2 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-md hover:shadow-xl transition flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-extrabold text-xs">STAGE 2 • 5 SOAL</span>
+                <span id="badgeStage2" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">🔒 Belum Selesai</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center text-3xl animate-float" style="animation-delay: 0.4s;">🥗</div>
+                <div>
+                  <h4 class="font-game text-lg font-bold text-slate-800">Delicious Food & Recipes</h4>
+                  <p class="text-xs text-slate-500 font-semibold">Nomor Soal: 16 – 20</p>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Deskripsi makanan & minuman favorit, klasifikasi <em>food/drink/snack</em>, resep <em>fruit salad</em>, takaran, alat masak, dan kalimat perintah.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700">Benar / Salah (True/False)</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700">Visual Menu</span>
+                <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-700">Imperatives</span>
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <div class="flex justify-between text-xs font-bold text-slate-500">
+                <span>Progres Stage 2</span>
+                <span id="progTextStage2">0 / 5</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progBarStage2" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <button onclick="startGame(16)" class="w-full btn-game btn-amber text-white font-bold text-sm py-2.5 rounded-xl mt-2">
+                Masuki Stage 2 →
+              </button>
+            </div>
+          </div>
+
+          <!-- Stage 3 -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-emerald-200 shadow-md hover:shadow-xl transition flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs">STAGE 3 • 5 SOAL</span>
+                <span id="badgeStage3" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs">🔒 Belum Selesai</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center text-3xl animate-float" style="animation-delay: 0.8s;">🏡</div>
+                <div>
+                  <h4 class="font-game text-lg font-bold text-slate-800">My Cozy Home & Notices</h4>
+                  <p class="text-xs text-slate-500 font-semibold">Nomor Soal: 21 – 25</p>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Posisi ruangan di rumah, bentuk jamak benda (<em>plural nouns</em>), merawat rumah, benda ruang tamu, serta rambu instruksi.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                <span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700">Menjodohkan</span>
+                <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700">Uraian Analisis</span>
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700">Rambu / Stiker</span>
+              </div>
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <div class="flex justify-between text-xs font-bold text-slate-500">
+                <span>Progres Stage 3</span>
+                <span id="progTextStage3">0 / 5</span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div id="progBarStage3" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <button onclick="startGame(21)" class="w-full btn-game btn-success text-white font-bold text-sm py-2.5 rounded-xl mt-2">
+                Masuki Stage 3 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Ringkas Bentuk Soal -->
+      <div class="bg-white rounded-3xl p-5 border-2 border-slate-200 shadow-sm">
+        <h4 class="font-game text-base sm:text-lg font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <span>🎯</span>
+          <span>Distribusi 25 Soal Sesuai Kisi-Kisi PSAS 1</span>
+        </h4>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-blue-50 border border-blue-200">
+            <div class="text-lg font-extrabold text-blue-700">5 Soal</div>
+            <div class="text-xs font-bold text-slate-600">Pilihan Ganda</div>
+            <div class="text-[10px] text-slate-400">No. 1, 2, 3, 5, 6</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-indigo-50 border border-indigo-200">
+            <div class="text-lg font-extrabold text-indigo-700">5 Soal</div>
+            <div class="text-xs font-bold text-slate-600">PG Kompleks</div>
+            <div class="text-[10px] text-slate-400">No. 10, 11, 12, 13, 14</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+            <div class="text-lg font-extrabold text-emerald-700">5 Soal</div>
+            <div class="text-xs font-bold text-slate-600">Benar / Salah</div>
+            <div class="text-[10px] text-slate-400">No. 16, 17, 18, 19, 20</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200">
+            <div class="text-lg font-extrabold text-purple-700">3 Soal</div>
+            <div class="text-xs font-bold text-slate-600">Menjodohkan</div>
+            <div class="text-[10px] text-slate-400">No. 15, 21, 22</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+            <div class="text-lg font-extrabold text-amber-700">1 Soal</div>
+            <div class="text-xs font-bold text-slate-600">Isian Singkat</div>
+            <div class="text-[10px] text-slate-400">No. 4</div>
+          </div>
+          <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200">
+            <div class="text-lg font-extrabold text-rose-700">6 Soal</div>
+            <div class="text-xs font-bold text-slate-600">Uraian</div>
+            <div class="text-[10px] text-slate-400">No. 7, 8, 9, 23, 24, 25</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ARENA SOAL INTERAKTIF ==================== -->
+    <section id="quizView" class="hidden animate-pop space-y-4">
+      <!-- Top Player Status Bar -->
+      <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="playerAvatarDisplay" class="w-11 h-11 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-2xl">🧑‍🎓</div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="playerNameDisplay" class="font-bold text-slate-800 text-sm sm:text-base">Siswa Hebat</span>
+              <span id="modeBadgeDisplay" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Practice Quest</span>
+            </div>
+            <div id="stageTitleDisplay" class="text-xs text-slate-500 font-semibold">Stage 1: About Me, Hobbies & Friends</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openNavDrawer()" class="btn-game px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-700 font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span>🔢</span>
+            <span>Peta Nomor (<span id="answeredCountMini">0</span>/25)</span>
+          </button>
+          <button onclick="finishQuizConfirm()" class="btn-game btn-success px-3.5 py-2 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center gap-1.5">
+            <span>🏁</span>
+            <span>Selesai & Rapor</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar Keseluruhan -->
+      <div class="bg-white rounded-2xl px-4 py-2.5 border border-slate-200 flex items-center gap-3">
+        <span class="text-xs font-extrabold text-slate-600 whitespace-nowrap">Soal <span id="currentQNumText">1</span> / 25</span>
+        <div class="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 4%"></div>
+        </div>
+        <span id="currentLevelBadge" class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-indigo-100 text-indigo-800 whitespace-nowrap">L2 (C3)</span>
+      </div>
+
+      <!-- Grid Utama: Kiri (Stimulus / Bacaan / Gambar), Kanan (Pertanyaan & Interaksi) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Kolom Stimulus -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 border-2 border-sky-200 shadow-md space-y-3 lg:sticky lg:top-20">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-extrabold text-xs flex items-center gap-1.5">
+              <span>📖</span>
+              <span id="stimulusBadge">Stimulus Bacaan</span>
+            </span>
+            <span id="questionTypeBadge" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs">Pilihan Ganda</span>
+          </div>
+          <h3 id="stimulusTitle" class="font-game text-lg font-bold text-slate-800">Judul Stimulus</h3>
+          <div id="stimulusContent" class="text-sm text-slate-700 leading-relaxed space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
+            <!-- Konten teks / dialog / SVG dirender di sini -->
+          </div>
+        </div>
+
+        <!-- Kolom Soal & Jawaban -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200 shadow-md space-y-5">
+          <!-- Info Kisi-kisi Mini -->
+          <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold text-slate-500">Materi:</span>
+              <span id="kisiMateriText" class="font-bold text-slate-800">-</span>
+            </div>
+            <div class="text-slate-500 italic" id="kisiIndikatorShort">-</div>
+          </div>
+
+          <!-- Teks Pertanyaan -->
+          <div class="space-y-2">
+            <div class="flex items-start gap-3">
+              <span id="questionNumberCircle" class="w-9 h-9 rounded-xl bg-blue-600 text-white font-game font-bold text-base flex items-center justify-center shrink-0 shadow">1</span>
+              <div id="questionPrompt" class="text-base sm:text-lg font-bold text-slate-800 leading-snug pt-1">
+                Pertanyaan akan tampil di sini...
+              </div>
+            </div>
+            <p id="questionInstruction" class="text-xs font-semibold text-indigo-600 pl-12"></p>
+          </div>
+
+          <!-- Area Input Jawaban Dinamis -->
+          <div id="answerArea" class="space-y-3">
+            <!-- Dirender sesuai tipe soal -->
+          </div>
+
+          <!-- Tombol Cek Jawaban (Khusus Practice Mode) -->
+          <div id="practiceCheckRow" class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button id="checkAnswerBtn" onclick="checkCurrentAnswer()" class="btn-game btn-amber text-white font-bold text-sm sm:text-base px-5 py-2.5 rounded-2xl flex items-center gap-2">
+              <span>✨</span>
+              <span>Periksa Jawaban</span>
+            </button>
+            <span id="saveStatusHint" class="text-xs font-semibold text-slate-400">Jawabanmu tersimpan otomatis</span>
+          </div>
+
+          <!-- Kotak Feedback & Pembahasan (Muncul setelah dicek di Practice Mode) -->
+          <div id="feedbackBox" class="hidden rounded-2xl p-4 border-2 space-y-2.5 animate-pop">
+            <div class="flex items-center justify-between">
+              <div id="feedbackHeader" class="font-game font-bold text-base sm:text-lg flex items-center gap-2"></div>
+              <span id="feedbackXpEarned" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-white/80"></span>
+            </div>
+            <div id="feedbackExplanation" class="text-xs sm:text-sm leading-relaxed"></div>
+            <div id="feedbackRubric" class="hidden bg-white/80 rounded-xl p-3 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+          </div>
+
+          <!-- Navigasi Sebelumnya / Selanjutnya -->
+          <div class="pt-4 border-t-2 border-slate-100 flex items-center justify-between gap-3">
+            <button id="prevBtn" onclick="navigateQuestion(-1)" class="btn-game px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-300 text-slate-700 font-bold text-sm disabled:opacity-40">
+              ← Sebelumnya
+            </button>
+            <button id="nextBtn" onclick="navigateQuestion(1)" class="btn-game btn-primary px-5 py-2.5 rounded-xl text-white font-bold text-sm">
+              Selanjutnya →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RAPOR & ANALISIS HASIL ==================== -->
+    <section id="resultView" class="hidden animate-pop space-y-6">
+      <!-- Header Rapor -->
+      <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <div id="resultAvatar" class="w-20 h-20 rounded-3xl bg-white/20 backdrop-blur-sm border-2 border-white/40 flex items-center justify-center text-5xl shrink-0">
+              🏆
+            </div>
+            <div class="space-y-1">
+              <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-amber-950 font-extrabold text-xs">
+                LAPORAN HASIL LATIHAN PSAS 1
+              </div>
+              <h2 id="resultStudentName" class="text-2xl sm:text-3xl font-bold">Nama Siswa</h2>
+              <p id="resultRankTitle" class="text-indigo-100 font-semibold text-sm sm:text-base">Gelar: Master English Explorer</p>
+              <p class="text-xs text-indigo-200">SMP Kristen Pelangi Kasih Lumajang • Bahasa Inggris Kelas VII</p>
+            </div>
+          </div>
+
+          <!-- Kartu Skor Utama -->
+          <div class="flex items-center gap-4">
+            <div class="bg-white text-slate-800 rounded-3xl px-6 py-4 text-center shadow-lg border-4 border-amber-300">
+              <div class="text-xs font-extrabold uppercase text-slate-400">Nilai Akhir</div>
+              <div id="resultFinalScore" class="font-game text-4xl sm:text-5xl font-bold text-blue-600">0</div>
+              <div id="resultStars" class="text-lg mt-0.5">⭐⭐⭐</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-sm rounded-3xl px-5 py-4 text-center border border-white/30">
+              <div class="text-xs font-bold uppercase text-indigo-100">Total XP</div>
+              <div id="resultTotalXp" class="font-game text-2xl sm:text-3xl font-bold text-amber-300">0 XP</div>
+              <div id="resultCorrectSummary" class="text-xs text-white/90 mt-1">0 / 25 Soal Tuntas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analisis Per Level Kognitif & Per Stage -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Grafik Penguasaan Level Kognitif (L1, L2, L3) -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200 shadow-md space-y-4">
+          <h3 class="font-game text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>🧠</span>
+            <span>Analisis Level Kognitif (Kisi-Kisi)</span>
+          </h3>
+          <div id="cognitiveChartContainer" class="space-y-4">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+
+        <!-- Grafik Penguasaan Topik / Stage -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200 shadow-md space-y-4">
+          <h3 class="font-game text-lg font-bold text-slate-800 flex items-center gap-2">
+            <span>📊</span>
+            <span>Analisis Penguasaan Materi (Stage)</span>
+          </h3>
+          <div id="stageChartContainer" class="space-y-4">
+            <!-- Dirender oleh JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Aksi Rapor -->
+      <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+        <button onclick="resetAndGoHome()" class="btn-game btn-primary px-6 py-3 rounded-2xl text-white font-bold text-sm sm:text-base flex items-center gap-2">
+          <span>🔄</span>
+          <span>Main Lagi / Ulangi Latihan</span>
+        </button>
+        <button onclick="window.print()" class="btn-game btn-amber px-6 py-3 rounded-2xl text-white font-bold text-sm sm:text-base flex items-center gap-2">
+          <span>🖨️</span>
+          <span>Cetak Laporan Hasil (PDF)</span>
+        </button>
+      </div>
+
+      <!-- Review Pembahasan Lengkap Semua 25 Soal -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-slate-200 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <h3 class="font-game text-xl font-bold text-slate-800 flex items-center gap-2">
+            <span>📝</span>
+            <span>Review & Pembahasan Lengkap (Soal 1 – 25)</span>
+          </h3>
+          <span class="text-xs font-semibold text-slate-500">Pelajari kembali pembahasan untuk persiapan PSAS 1!</span>
+        </div>
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Dirender oleh JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL PETA NOMOR SOAL ==================== -->
+  <div id="navDrawerModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 border-2 border-slate-200 shadow-2xl space-y-4 animate-pop">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="font-game text-xl font-bold text-slate-800">🧭 Peta Navigasi Soal (1–25)</h3>
+        <button onclick="closeNavDrawer()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <div class="flex flex-wrap gap-3 text-xs font-bold">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-blue-600 inline-block"></span> Aktif</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Sudah Dijawab / Benar</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Perlu Perbaikan</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Belum Dijawab</span>
+      </div>
+      <div id="navGridButtons" class="grid grid-cols-5 gap-2.5">
+        <!-- Diisi oleh JS -->
+      </div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeNavDrawer()" class="btn-game btn-primary px-5 py-2 rounded-xl text-white font-bold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KISI-KISI PSAS 1 ==================== -->
+  <div id="kisiKisiModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col border-2 border-indigo-200 shadow-2xl animate-pop">
+      <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between gap-3 bg-indigo-50/60 rounded-t-3xl">
+        <div>
+          <h3 class="font-game text-lg sm:text-xl font-bold text-indigo-950">📋 Kisi-Kisi Penulisan Soal PSAS 1 (2026/2027)</h3>
+          <p class="text-xs text-indigo-700 font-medium">Mata Pelajaran: Bahasa Inggris • Kelas VII • SMP Kristen Pelangi Kasih Lumajang</p>
+        </div>
+        <button onclick="closeKisiKisiModal()" class="w-9 h-9 rounded-full bg-white hover:bg-slate-100 border border-slate-200 font-bold text-slate-700 shrink-0">✕</button>
+      </div>
+      <div class="p-4 overflow-auto flex-1">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-indigo-600 text-white">
+              <th class="p-2.5 border border-indigo-500 text-center w-12">No</th>
+              <th class="p-2.5 border border-indigo-500">Materi</th>
+              <th class="p-2.5 border border-indigo-500">Stimulus</th>
+              <th class="p-2.5 border border-indigo-500">Indikator Soal</th>
+              <th class="p-2.5 border border-indigo-500 text-center w-20">Level</th>
+              <th class="p-2.5 border border-indigo-500 text-center w-28">Bentuk Soal</th>
+            </tr>
+          </thead>
+          <tbody id="kisiKisiTableBody" class="divide-y divide-slate-200">
+            <!-- Diisi otomatis oleh JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="p-3.5 border-t border-slate-200 flex justify-between items-center bg-slate-50 rounded-b-3xl text-xs text-slate-500">
+        <span>Keterangan: L1 = Pengetahuan/Pemahaman (C1-C2), L2 = Aplikasi (C3), L3 = Penalaran (C4-C6)</span>
+        <button onclick="closeKisiKisiModal()" class="btn-game btn-primary px-4 py-1.5 rounded-xl text-white font-bold">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI KUSTOM (PENGGANTI ALERT/CONFIRM) ==================== -->
+  <div id="customDialogModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-slate-200 shadow-2xl space-y-4 text-center animate-pop">
+      <div id="dialogIcon" class="text-5xl">🤔</div>
+      <h3 id="dialogTitle" class="font-game text-xl font-bold text-slate-800">Konfirmasi</h3>
+      <p id="dialogMessage" class="text-sm text-slate-600 leading-relaxed">Apakah kamu yakin?</p>
+      <div id="dialogButtons" class="flex items-center justify-center gap-3 pt-2">
+        <!-- Diisi dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /* =========================================================================
+       1. AUDIO ENGINE (WEB AUDIO API - TANPA FILE EKSTERNAL)
+       ========================================================================= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, delay = 0, gainVal = 0.12) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {
+        // Abaikan jika browser memblokir audio
+      }
+    }
+
+    function playSfx(kind) {
+      if (!soundEnabled) return;
+      if (kind === 'click') {
+        playTone(520, 'sine', 0.08, 0, 0.08);
+      } else if (kind === 'correct') {
+        playTone(523.25, 'triangle', 0.12, 0, 0.14);
+        playTone(659.25, 'triangle', 0.12, 0.09, 0.14);
+        playTone(783.99, 'triangle', 0.22, 0.18, 0.16);
+      } else if (kind === 'partial') {
+        playTone(440, 'triangle', 0.14, 0, 0.12);
+        playTone(554.37, 'triangle', 0.2, 0.12, 0.12);
+      } else if (kind === 'wrong') {
+        playTone(300, 'sawtooth', 0.16, 0, 0.09);
+        playTone(240, 'sawtooth', 0.24, 0.14, 0.09);
+      } else if (kind === 'fanfare') {
+        playTone(523.25, 'triangle', 0.14, 0, 0.15);
+        playTone(659.25, 'triangle', 0.14, 0.12, 0.15);
+        playTone(783.99, 'triangle', 0.14, 0.24, 0.15);
+        playTone(1046.5, 'triangle', 0.35, 0.36, 0.18);
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundToggleBtn');
+      btn.textContent = soundEnabled ? '🔊' : '🔇';
+      if (soundEnabled) playSfx('click');
+    }
+
+    /* =========================================================================
+       2. STIMULUS DATA (10 STIMULUS BARU SESUAI KISI-KISI PSAS 1)
+       ========================================================================= */
+    const STIMULI = {
+      s1: {
+        badge: 'Stimulus 1 • Dialog Perkenalan',
+        title: 'Meeting a New Classmate at School',
+        html: `
+          <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3.5 space-y-2 text-slate-700">
+            <p class="text-xs font-bold text-sky-700 uppercase tracking-wide">Read the following dialog carefully for numbers 1–4!</p>
+            <div class="space-y-1.5 text-sm">
+              <p><strong class="text-blue-700">Kevin:</strong> Good afternoon! Are you a new student in Class 7B? I haven't seen you around before.</p>
+              <p><strong class="text-emerald-700">Nadia:</strong> Good afternoon! Yes, I am. My name is Nadia Putri. I just moved from Malang two days ago.</p>
+              <p><strong class="text-blue-700">Kevin:</strong> Welcome to SMP Pelangi Kasih! I'm Kevin Pratama. Nice to meet you, Nadia.</p>
+              <p><strong class="text-emerald-700">Nadia:</strong> <span class="px-2 py-0.5 rounded bg-amber-200 font-bold text-amber-900">_______ (1) _______</span>. Can you show me where the library is? I want to borrow an English dictionary before going home.</p>
+              <p><strong class="text-blue-700">Kevin:</strong> Sure! Follow me down this school corridor. The library is right next to the teachers' office.</p>
+              <p><strong class="text-emerald-700">Nadia:</strong> Thank you so much for your help, Kevin!</p>
+              <p><strong class="text-blue-700">Kevin:</strong> You're welcome. Oh, my bus has arrived at the school gate. I have to go now. <strong>Goodbye, Nadia!</strong></p>
+              <p><strong class="text-emerald-700">Nadia:</strong> Goodbye, Kevin! See you tomorrow!</p>
+            </div>
+          </div>
+        `
+      },
+      s2: {
+        badge: 'Stimulus 2 • Dialog Hobi',
+        title: 'Talking About Siblings\' Hobbies',
+        html: `
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-2 text-slate-700">
+            <p class="text-xs font-bold text-amber-800 uppercase tracking-wide">Read the following dialog carefully for numbers 5–6!</p>
+            <div class="space-y-1.5 text-sm">
+              <p><strong class="text-indigo-700">Bagas:</strong> Hi, Clara! What are you carrying in that big bag?</p>
+              <p><strong class="text-rose-700">Clara:</strong> Hi, Bagas! These are my twin brothers' sports gear. They have very active hobbies.</p>
+              <p><strong class="text-indigo-700">Bagas:</strong> Really? Tell me about their hobbies!</p>
+              <p><strong class="text-rose-700">Clara:</strong> My first brother, Dio, loves playing badminton. He always brings a <strong>racket, shuttlecocks, and sports shoes</strong> whenever he plays.</p>
+              <p><strong class="text-indigo-700">Bagas:</strong> That's cool! How about your other brother, Leo?</p>
+              <p><strong class="text-rose-700">Clara:</strong> Leo is crazy about swimming. He practices every Saturday morning at the <strong>city swimming pool</strong> near our house. He always wears swimming goggles and a swimsuit.</p>
+              <p><strong class="text-indigo-700">Bagas:</strong> Wow, both of them are great athletes!</p>
+            </div>
+          </div>
+        `
+      },
+      s3: {
+        badge: 'Stimulus 3 • Teks Naratif Hobi & Teman',
+        title: 'Our Weekend Hobbies Together',
+        html: `
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 space-y-2 text-slate-700 text-sm">
+            <p class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Read the narrative text for numbers 7–9!</p>
+            <p>
+              Hello, my name is <strong>Damar</strong>. I am a seventh-grade student. In my free time, I love <strong>cycling</strong> around the park. I usually ride my bicycle <strong>every Sunday morning</strong> because the air is fresh and cool. Cycling keeps my body strong and healthy.
+            </p>
+            <p>
+              I have two best friends at school, <strong>Salsa</strong> and <strong>Bima</strong>. Salsa enjoys <strong>baking cookies and cupcakes</strong> with her mother. She always bakes delicious treats <strong>on Saturday afternoon</strong>. Baking makes Salsa feel happy and more creative in decorating food.
+            </p>
+            <p>
+              Meanwhile, Bima likes <strong>playing acoustic guitar</strong>. He practices playing new songs <strong>every evening after finishing his homework</strong>. Playing the guitar helps Bima feel relaxed and reduces his stress after studying all day. Even though we have different hobbies, we always encourage one another.
+            </p>
+          </div>
+        `
+      },
+      s4: {
+        badge: 'Stimulus 4 • Teks Deskriptif Teman Baru',
+        title: 'My New Friend, Farah',
+        html: `
+          <div class="bg-purple-50/80 border border-purple-200 rounded-2xl p-3.5 space-y-2 text-slate-700 text-sm">
+            <p class="text-xs font-bold text-purple-800 uppercase tracking-wide">Read the descriptive text for numbers 10–12!</p>
+            <p>
+              Let me introduce my new friend at school. Her full name is <strong>Farah Azzahra</strong>, and everyone calls her <strong>Farah</strong>. She is twelve years old and lives on Jalan Semeru, Lumajang.
+            </p>
+            <p>
+              Farah is the youngest child in her family. She has <strong>two elder brothers</strong> named Rafa and Dito. Her father works as a teacher, and her mother is a nurse. Farah loves her family very much, and <strong>she</strong> often helps <strong>them</strong> clean the house on weekends.
+            </p>
+            <p>
+              Farah is quite tall and slim. She has long straight black hair, round eyes, and a warm smile. Her favorite hobby is <strong>photography</strong>. She likes taking pictures of flowers and scenery. Farah is a cheerful and polite girl, so many classmates like being friends with <strong>her</strong>.
+            </p>
+          </div>
+        `
+      },
+      s5: {
+        badge: 'Stimulus 5 • Teks Deskriptif Tokoh',
+        title: 'My Friend Gilang Who Loves Fishing',
+        html: `
+          <div class="bg-blue-50/80 border border-blue-200 rounded-2xl p-3.5 space-y-2 text-slate-700 text-sm">
+            <p class="text-xs font-bold text-blue-800 uppercase tracking-wide">Read the text carefully for numbers 13–15!</p>
+            <p>
+              <strong>Gilang</strong> is my close friend from elementary school. He is thirteen years old. Physically, Gilang has an <strong>athletic body</strong> and is of medium height. He has <strong>tan skin</strong>, <strong>curly short hair</strong>, and a bright smile. He usually wears a casual polo shirt and sneakers.
+            </p>
+            <p>
+              Gilang's favorite hobby is <strong>fishing</strong>. On Sunday mornings, he goes fishing with his uncle at the lake outside town. He brings his fishing rod and bait bucket. Fishing teaches him to be calm.
+            </p>
+            <p>
+              Gilang has many admirable traits. He is <strong>honest, hardworking, and helpful</strong>. He never cheats on tests and always helps friends who do not understand Math. However, Gilang also has a weakness. Sometimes he is <strong>impatient when stuck in traffic</strong> and easily gets sleepy in the afternoon if he wakes up too early.
+            </p>
+          </div>
+        `
+      },
+      s6: {
+        badge: 'Stimulus 6 • Teks Makanan & Minuman Favorit',
+        title: 'My Favorite Treats: Pisang Goreng, Soto Ayam, and Es Jeruk',
+        html: `
+          <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 space-y-2 text-slate-700 text-sm">
+            <p class="text-xs font-bold text-amber-800 uppercase tracking-wide">Read the descriptive text for number 16!</p>
+            <p>
+              My favorite afternoon snack is <strong>pisang goreng</strong> (fried banana). It is made from ripe bananas coated in sweet flour batter and fried until golden brown. The outside is crispy, while the inside is soft and sweet. It tastes amazing when served warm!
+            </p>
+            <p>
+              For my main meal, I really love <strong>soto ayam</strong>. It is a traditional Indonesian yellow chicken soup served with shredded chicken, glass noodles, boiled egg, and steamed rice. The broth tastes savory and fresh, especially when you add a squeeze of lime juice.
+            </p>
+            <p>
+              To accompany my meal, I always order <strong>es jeruk</strong> (iced orange juice). It is made from fresh squeezed oranges, water, a little sugar, and ice cubes. It tastes sweet and slightly sour, making it super refreshing on a hot day.
+            </p>
+          </div>
+        `
+      },
+      s7: {
+        badge: 'Stimulus 7 • Ilustrasi Makanan, Minuman & Snack',
+        title: 'Canteen Menu Classification',
+        html: `
+          <div class="space-y-2">
+            <p class="text-xs font-bold text-slate-600">Observe the illustrated menu below carefully for number 17!</p>
+            <!-- Ilustrasi SVG Menu Makanan, Minuman & Snack -->
+            <svg viewBox="0 0 540 340" class="w-full h-auto rounded-2xl border-2 border-amber-300 bg-amber-50 shadow-inner">
+              <!-- Header Papan Menu -->
+              <rect x="10" y="8" width="520" height="32" rx="10" fill="#d97706" />
+              <text x="270" y="29" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="15" font-weight="bold">PELANGI CANTEEN MENU BOARD</text>
+
+              <!-- BARIS 1: MAIN FOOD -->
+              <rect x="14" y="48" width="512" height="88" rx="12" fill="#ffffff" stroke="#fde68a" stroke-width="2" />
+              <text x="26" y="65" fill="#b45309" font-size="10" font-weight="bold">ROW 1: MAIN DISHES</text>
+              <!-- Fried Rice -->
+              <g transform="translate(30, 72)">
+                <ellipse cx="45" cy="34" rx="34" ry="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+                <circle cx="45" cy="28" r="16" fill="#f59e0b"/>
+                <circle cx="42" cy="24" r="6" fill="#ffffff"/>
+                <circle cx="42" cy="24" r="3" fill="#eab308"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">FRIED RICE</text>
+              </g>
+              <!-- Chicken Noodle -->
+              <g transform="translate(150, 72)">
+                <path d="M18,28 Q45,52 72,28 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                <path d="M22,26 Q45,14 68,26" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+                <circle cx="52" cy="22" r="5" fill="#22c55e"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">CHICKEN NOODLE</text>
+              </g>
+              <!-- Soto Ayam -->
+              <g transform="translate(275, 72)">
+                <path d="M18,28 Q45,52 72,28 Z" fill="#fb7185" stroke="#e11d48" stroke-width="2"/>
+                <ellipse cx="45" cy="27" rx="24" ry="7" fill="#fef08a"/>
+                <circle cx="38" cy="26" r="4" fill="#ffffff"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">SOTO AYAM</text>
+              </g>
+              <!-- Fried Chicken -->
+              <g transform="translate(395, 72)">
+                <ellipse cx="45" cy="34" rx="32" ry="13" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+                <ellipse cx="40" cy="28" rx="15" ry="10" fill="#b45309"/>
+                <rect x="52" y="25" width="14" height="6" rx="3" fill="#fef3c7"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">FRIED CHICKEN</text>
+              </g>
+
+              <!-- BARIS 2: DRINKS -->
+              <rect x="14" y="144" width="512" height="88" rx="12" fill="#ffffff" stroke="#bae6fd" stroke-width="2" />
+              <text x="26" y="161" fill="#0369a1" font-size="10" font-weight="bold">ROW 2: REFRESHING DRINKS</text>
+              <!-- Iced Tea -->
+              <g transform="translate(30, 168)">
+                <rect x="30" y="12" width="28" height="34" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+                <line x1="48" y1="4" x2="42" y2="24" stroke="#ef4444" stroke-width="3"/>
+                <circle cx="56" cy="14" r="6" fill="#facc15"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">ICED TEA</text>
+              </g>
+              <!-- Mineral Water -->
+              <g transform="translate(150, 168)">
+                <rect x="33" y="14" width="24" height="32" rx="5" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                <rect x="39" y="8" width="12" height="6" rx="2" fill="#0284c7"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">MINERAL WATER</text>
+              </g>
+              <!-- Orange Juice -->
+              <g transform="translate(275, 168)">
+                <polygon points="31,12 59,12 55,46 35,46" fill="#fb923c" stroke="#ea580c" stroke-width="2"/>
+                <circle cx="56" cy="12" r="7" fill="#f97316"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">ORANGE JUICE</text>
+              </g>
+              <!-- Hot Chocolate -->
+              <g transform="translate(395, 168)">
+                <rect x="30" y="16" width="28" height="30" rx="5" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                <path d="M58,22 Q67,22 67,31 Q67,40 58,40" fill="none" stroke="#451a03" stroke-width="3"/>
+                <ellipse cx="44" cy="15" rx="13" ry="5" fill="#fef3c7"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">HOT CHOCOLATE</text>
+              </g>
+
+              <!-- BARIS 3: SNACKS & DESSERTS -->
+              <rect x="14" y="240" width="512" height="88" rx="12" fill="#ffffff" stroke="#fbcfe8" stroke-width="2" />
+              <text x="26" y="257" fill="#be185d" font-size="10" font-weight="bold">ROW 3: SNACKS & DESSERTS</text>
+              <!-- Banana Chips -->
+              <g transform="translate(30, 264)">
+                <path d="M22,28 Q45,48 68,28 Z" fill="#a855f7" stroke="#7e22ce" stroke-width="2"/>
+                <circle cx="36" cy="24" r="6" fill="#fde047"/>
+                <circle cx="46" cy="21" r="6" fill="#facc15"/>
+                <circle cx="54" cy="25" r="6" fill="#fde047"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">BANANA CHIPS</text>
+              </g>
+              <!-- Fruit Salad -->
+              <g transform="translate(150, 264)">
+                <path d="M20,28 Q45,48 70,28 Z" fill="#34d399" stroke="#059669" stroke-width="2"/>
+                <circle cx="35" cy="24" r="5" fill="#ef4444"/>
+                <circle cx="45" cy="22" r="5" fill="#f97316"/>
+                <circle cx="55" cy="24" r="5" fill="#a3e635"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">FRUIT SALAD</text>
+              </g>
+              <!-- Pudding -->
+              <g transform="translate(275, 264)">
+                <ellipse cx="45" cy="40" rx="28" ry="8" fill="#e2e8f0"/>
+                <polygon points="33,20 57,20 62,38 28,38" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+                <polygon points="33,20 57,20 59,25 31,25" fill="#92400e"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">PUDDING</text>
+              </g>
+              <!-- Donut -->
+              <g transform="translate(395, 264)">
+                <circle cx="45" cy="28" r="16" fill="#f472b6" stroke="#db2777" stroke-width="2"/>
+                <circle cx="45" cy="28" r="6" fill="#ffffff"/>
+                <text x="45" y="57" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="bold">DONUT</text>
+              </g>
+            </svg>
+          </div>
+        `
+      },
+      s8: {
+        badge: 'Stimulus 8 • Teks Resep (Procedure Text)',
+        title: 'Fresh Tropical Fruit Salad (Rujak Buah)',
+        html: `
+          <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3.5 space-y-2.5 text-slate-700 text-sm">
+            <p class="text-xs font-bold text-rose-800 uppercase tracking-wide">Read the recipe carefully for numbers 18–20!</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-white p-3 rounded-xl border border-rose-100 text-xs">
+              <div>
+                <p class="font-extrabold text-rose-700 mb-1">Ingredients (Sauce):</p>
+                <ul class="list-disc pl-4 space-y-0.5">
+                  <li>3 red bird's eye chilies (optional)</li>
+                  <li>2 tablespoons tamarind paste</li>
+                  <li>150 grams palm sugar</li>
+                  <li>½ cup roasted peanuts</li>
+                  <li>½ teaspoon salt</li>
+                </ul>
+              </div>
+              <div>
+                <p class="font-extrabold text-emerald-700 mb-1">Ingredients (Fruits):</p>
+                <ul class="list-disc pl-4 space-y-0.5">
+                  <li>1 ripe mango, peeled</li>
+                  <li>1 crisp apple</li>
+                  <li>¼ pineapple, peeled</li>
+                  <li>1 cucumber</li>
+                </ul>
+              </div>
+            </div>
+            <div class="space-y-1 text-xs sm:text-sm">
+              <p class="font-extrabold text-slate-800">Steps:</p>
+              <ol class="list-decimal pl-5 space-y-1">
+                <li><strong>Grind</strong> the chilies, roasted peanuts, and salt using a mortar and pestle until smooth.</li>
+                <li><strong>Add</strong> the palm sugar and tamarind paste, then mix them well until thick.</li>
+                <li><strong>Slice</strong> all the peeled fruits into bite-sized pieces using a sharp knife on a cutting board.</li>
+                <li><strong>Place</strong> the sliced fruits in a large serving bowl and pour the sauce over them.</li>
+                <li>It is very healthy to eat fresh fruits every day.</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      s9: {
+        badge: 'Stimulus 9 • Teks Deskripsi Bagian Rumah',
+        title: 'Rossa\'s Cozy Family House',
+        html: `
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3.5 space-y-2 text-slate-700 text-sm">
+            <p class="text-xs font-bold text-emerald-800 uppercase tracking-wide">Read the text about Rossa's house for numbers 21–24!</p>
+            <p>
+              Hello! Let me tell you about my lovely house. In front of the house, we have a small yard with colorful <strong>flowers</strong>. Every morning, my father waters the plants, while my mother sweeps the front porch. On weekends, my brother and I help clean the windows and mop the floors so our house always looks neat.
+            </p>
+            <p>
+              When you open the front door, you enter our bright <strong>living room</strong>. Inside the living room, there is a comfortable <strong>sofa</strong>, two <strong>armchairs</strong>, a round <strong>coffee table</strong>, a tall <strong>bookshelf</strong>, and a wall-mounted <strong>television</strong>.
+            </p>
+            <p>
+              <strong>Across from the living room</strong> is my <strong>parents' bedroom</strong>. <strong>Next to my parents' bedroom</strong> is <strong>my bedroom</strong>. Behind the living room, there is a spacious <strong>kitchen</strong> where my mother cooks delicious meals. <strong>Beside the kitchen</strong> is our <strong>dining room</strong>. Finally, there is a clean <strong>laundry room</strong> located <strong>behind the bathroom</strong>.
+            </p>
+          </div>
+        `
+      },
+      s10: {
+        badge: 'Stimulus 10 • Gambar Stiker & Rambu Petunjuk',
+        title: 'Public Notices & Classroom Stickers',
+        html: `
+          <div class="space-y-3">
+            <p class="text-xs font-bold text-slate-600">Look at the two notices/stickers below carefully for number 25!</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Gambar 1: No Food and Drink -->
+              <div class="bg-white rounded-2xl p-3 border-2 border-rose-200 text-center space-y-1.5 shadow-sm">
+                <span class="inline-block px-2 py-0.5 rounded bg-rose-100 text-rose-800 font-extrabold text-[11px]">PICTURE 1 (Computer Lab)</span>
+                <svg viewBox="0 0 180 150" class="w-40 h-32 mx-auto">
+                  <circle cx="90" cy="75" r="58" fill="#ffffff" stroke="#dc2626" stroke-width="10"/>
+                  <!-- Burger icon -->
+                  <path d="M52,72 Q70,54 88,72 Z" fill="#1e293b"/>
+                  <rect x="50" y="75" width="40" height="6" rx="3" fill="#1e293b"/>
+                  <path d="M52,84 L88,84 L85,93 L55,93 Z" fill="#1e293b"/>
+                  <!-- Drink cup icon -->
+                  <polygon points="98,55 124,55 120,96 102,96" fill="#1e293b"/>
+                  <line x1="114" y1="55" x2="124" y2="40" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Slash -->
+                  <line x1="48" y1="33" x2="132" y2="117" stroke="#dc2626" stroke-width="10" stroke-linecap="round"/>
+                </svg>
+                <p class="text-xs font-bold text-slate-600">Sign on the Computer Lab Door</p>
+              </div>
+
+              <!-- Gambar 2: Please Keep Clean / Throw Trash in Bin -->
+              <div class="bg-white rounded-2xl p-3 border-2 border-sky-200 text-center space-y-1.5 shadow-sm">
+                <span class="inline-block px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-extrabold text-[11px]">PICTURE 2 (Classroom Wall)</span>
+                <svg viewBox="0 0 180 150" class="w-40 h-32 mx-auto">
+                  <rect x="12" y="10" width="156" height="130" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="4"/>
+                  <rect x="22" y="18" width="136" height="28" rx="8" fill="#0284c7"/>
+                  <text x="90" y="37" text-anchor="middle" fill="#ffffff" font-family="Fredoka, sans-serif" font-size="14" font-weight="bold">PLEASE</text>
+                  <text x="90" y="68" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">KEEP OUR</text>
+                  <text x="90" y="88" text-anchor="middle" fill="#0f172a" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800">CLASSROOM</text>
+                  <text x="90" y="108" text-anchor="middle" fill="#0369a1" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="800">CLEAN!</text>
+                  <text x="90" y="128" text-anchor="middle" fill="#334155" font-size="10" font-weight="bold">Put trash in the bin 🗑️</text>
+                </svg>
+                <p class="text-xs font-bold text-slate-600">Sticker in Class 7A</p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    /* =========================================================================
+       3. BANK 25 SOAL BARU + DATA KISI-KISI LENGKAP
+       ========================================================================= */
+    const QUESTIONS = [
+      // --- STAGE 1: ABOUT ME, HOBBIES & FRIENDS (1 - 15) ---
+      {
+        id: 1,
+        stage: 1,
+        stimulusId: 's1',
+        type: 'mc',
+        typeLabel: 'Pilihan Ganda',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Ungkapan perkenalan diri',
+        stimulusShort: 'Teks bacaan tentang dialog perkenalan',
+        indikator: 'Disajikan dialog rumpang, peserta didik dapat melengkapi ungkapan perkenalan diri dan sapaan dengan tepat.',
+        prompt: 'Look at the blank space (1) in the dialog. What is the best expression for Nadia to reply to Kevin?',
+        instruction: 'Pilih satu jawaban yang paling tepat!',
+        options: [
+          { key: 'A', text: 'See you next week, Kevin.' },
+          { key: 'B', text: 'Nice to meet you too, Kevin.' },
+          { key: 'C', text: 'I am sorry to hear that.' },
+          { key: 'D', text: 'Where do you live?' }
+        ],
+        correct: 'B',
+        explanation: 'Kevin mengucapkan "Nice to meet you, Nadia." Respon sapaan perkenalan yang paling tepat dan sopan adalah "Nice to meet you too, Kevin."'
+      },
+      {
+        id: 2,
+        stage: 1,
+        stimulusId: 's1',
+        type: 'mc',
+        typeLabel: 'Pilihan Ganda',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Waktu dalam percakapan',
+        stimulusShort: 'Teks bacaan tentang dialog perkenalan',
+        indikator: 'Disajikan dialog perkenalan, peserta didik dapat menentukan waktu terjadinya percakapan dengan tepat.',
+        prompt: 'Based on the dialog, when does the conversation take place?',
+        instruction: 'Pilih satu jawaban yang paling tepat!',
+        options: [
+          { key: 'A', text: 'In the morning' },
+          { key: 'B', text: 'In the afternoon' },
+          { key: 'C', text: 'At midnight' },
+          { key: 'D', text: 'At dawn' }
+        ],
+        correct: 'B',
+        explanation: 'Di awal percakapan, Kevin dan Nadia saling menyapa dengan kalimat "Good afternoon!" dan Nadia ingin meminjam kamus sebelum pulang sekolah ("before going home"). Jadi percakapan terjadi pada sore/siang hari (In the afternoon).'
+      },
+      {
+        id: 3,
+        stage: 1,
+        stimulusId: 's1',
+        type: 'mc',
+        typeLabel: 'Pilihan Ganda',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Ungkapan pamitan',
+        stimulusShort: 'Teks bacaan tentang dialog perkenalan',
+        indikator: 'Disajikan dialog, peserta didik dapat mengidentifikasi ungkapan leave-taking yang sesuai.',
+        prompt: 'Which expression in the dialog shows leave-taking (pamitan)?',
+        instruction: 'Pilih satu jawaban yang paling tepat!',
+        options: [
+          { key: 'A', text: 'Welcome to SMP Pelangi Kasih!' },
+          { key: 'B', text: 'Thank you so much for your help.' },
+          { key: 'C', text: 'Goodbye, Nadia! See you tomorrow!' },
+          { key: 'D', text: 'Follow me down this corridor.' }
+        ],
+        correct: 'C',
+        explanation: 'Ungkapan leave-taking (berpamitan) digunakan saat hendak berpisah, yaitu "Goodbye, Nadia!" dan "See you tomorrow!".'
+      },
+      {
+        id: 4,
+        stage: 1,
+        stimulusId: 's1',
+        type: 'short',
+        typeLabel: 'Isian Singkat',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Informasi tempat percakapan',
+        stimulusShort: 'Teks bacaan tentang dialog perkenalan',
+        indikator: 'Disajikan dialog, peserta didik dapat menuliskan lokasi tempat terjadinya percakapan dengan tepat.',
+        prompt: 'From the dialog, we know that Kevin and Nadia are having a conversation at _______.',
+        instruction: 'Ketik lokasi tempat terjadinya percakapan dalam bahasa Inggris (contoh: school / school corridor).',
+        placeholder: 'Ketik jawaban singkat di sini...',
+        acceptedKeywords: ['school', 'corridor', 'hallway', 'smp pelangi kasih', 'campus'],
+        sampleAnswer: 'school / school corridor',
+        explanation: 'Dalam dialog disebutkan "Are you a new student in Class 7B?", "Welcome to SMP Pelangi Kasih!", dan "Follow me down this school corridor". Jadi lokasi percakapan adalah di sekolah (school / school corridor).'
+      },
+      {
+        id: 5,
+        stage: 1,
+        stimulusId: 's2',
+        type: 'mc',
+        typeLabel: 'Pilihan Ganda',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Hobi dan alatnya',
+        stimulusShort: 'Teks bacaan tentang dialog hobi',
+        indikator: 'Disajikan teks dialog, peserta didik dapat menentukan alat yang dibutuhkan untuk melakukan hobi tertentu.',
+        prompt: 'Based on Clara\'s explanation, what equipment does Dio need to do his hobby?',
+        instruction: 'Pilih satu jawaban yang paling tepat!',
+        options: [
+          { key: 'A', text: 'Swimming goggles and a swimsuit' },
+          { key: 'B', text: 'Racket, shuttlecocks, and sports shoes' },
+          { key: 'C', text: 'Paintbrush, canvas, and watercolor' },
+          { key: 'D', text: 'Fishing rod, hook, and bait bucket' }
+        ],
+        correct: 'B',
+        explanation: 'Pada dialog tertulis: "My first brother, Dio, loves playing badminton. He always brings a racket, shuttlecocks, and sports shoes whenever he plays."'
+      },
+      {
+        id: 6,
+        stage: 1,
+        stimulusId: 's2',
+        type: 'mc',
+        typeLabel: 'Pilihan Ganda',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Tempat melakukan hobi',
+        stimulusShort: 'Teks bacaan tentang dialog hobi',
+        indikator: 'Disajikan teks dialog, peserta didik dapat menentukan tempat melakukan hobi berdasarkan teks.',
+        prompt: 'Where does Leo usually practice his hobby every Saturday morning?',
+        instruction: 'Pilih satu jawaban yang paling tepat!',
+        options: [
+          { key: 'A', text: 'In the school backyard' },
+          { key: 'B', text: 'At the badminton court' },
+          { key: 'C', text: 'At the city swimming pool' },
+          { key: 'D', text: 'In the public library' }
+        ],
+        correct: 'C',
+        explanation: 'Clara menyebutkan: "Leo is crazy about swimming. He practices every Saturday morning at the city swimming pool near our house."'
+      },
+      {
+        id: 7,
+        stage: 1,
+        stimulusId: 's3',
+        type: 'essay',
+        typeLabel: 'Uraian',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Informasi tersurat hobi',
+        stimulusShort: 'Teks bacaan tentang hobi dan teman',
+        indikator: 'Disajikan teks naratif, peserta didik dapat menguraikan tokoh dan hobi mereka dengan benar.',
+        prompt: 'Mention the three characters in the text and describe each of their hobbies!',
+        instruction: 'Tuliskan 3 nama tokoh beserta hobi masing-masing dalam kalimat bahasa Inggris yang jelas.',
+        placeholder: 'Contoh: 1. Damar loves cycling...',
+        keywordGroups: [
+          ['damar'],
+          ['cycling', 'bicycle', 'bike'],
+          ['salsa'],
+          ['baking', 'cookies', 'cupcakes'],
+          ['bima'],
+          ['guitar', 'playing guitar', 'acoustic']
+        ],
+        rubric: '1) Damar: cycling (bersepeda). 2) Salsa: baking cookies and cupcakes (membuat kue). 3) Bima: playing acoustic guitar (bermain gitar akustik).',
+        explanation: 'Dalam teks dijelaskan tiga tokoh beserta hobinya: Damar suka bersepeda (cycling), Salsa suka memanggang kue (baking cookies and cupcakes), dan Bima suka bermain gitar akustik (playing acoustic guitar).'
+      },
+      {
+        id: 8,
+        stage: 1,
+        stimulusId: 's3',
+        type: 'essay',
+        typeLabel: 'Uraian',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Waktu melakukan hobi',
+        stimulusShort: 'Teks bacaan tentang hobi dan teman',
+        indikator: 'Disajikan teks naratif, peserta didik dapat menjelaskan waktu kegiatan hobi dilakukan.',
+        prompt: 'When do Damar, Salsa, and Bima do their hobbies? Explain based on the text!',
+        instruction: 'Jelaskan keterangan waktu kegiatan hobi dari ketiga tokoh sesuai bacaan.',
+        placeholder: 'Tuliskan waktu melakukan hobi Damar, Salsa, dan Bima...',
+        keywordGroups: [
+          ['sunday', 'morning'],
+          ['saturday', 'afternoon'],
+          ['evening', 'homework', 'every evening']
+        ],
+        rubric: '1) Damar: every Sunday morning. 2) Salsa: on Saturday afternoon. 3) Bima: every evening (after finishing his homework).',
+        explanation: 'Waktu pelaksanaan hobi masing-masing tokoh: Damar setiap Minggu pagi (every Sunday morning), Salsa pada Sabtu sore (on Saturday afternoon), dan Bima setiap malam setelah mengerjakan PR (every evening after finishing his homework).'
+      },
+      {
+        id: 9,
+        stage: 1,
+        stimulusId: 's3',
+        type: 'essay',
+        typeLabel: 'Uraian',
+        level: 'L3 (C4)',
+        levelGroup: 'L3',
+        materi: 'Analisis dampak hobi',
+        stimulusShort: 'Teks bacaan tentang hobi dan teman',
+        indikator: 'Disajikan teks naratif, peserta didik dapat menyimpulkan dampak dari melakukan hobi bagi setiap tokoh.',
+        prompt: 'Analyze and conclude the positive effects (benefits) of doing hobbies for Damar, Salsa, and Bima!',
+        instruction: 'Simpulkan manfaat/dampak positif hobi bagi masing-masing tokoh dalam teks.',
+        placeholder: 'Tuliskan dampak positif hobi bagi Damar, Salsa, dan Bima...',
+        keywordGroups: [
+          ['strong', 'healthy', 'body', 'health'],
+          ['happy', 'creative', 'decorating'],
+          ['relaxed', 'relax', 'stress', 'reduce']
+        ],
+        rubric: '1) Damar: keeps his body strong and healthy. 2) Salsa: makes her feel happy and more creative. 3) Bima: helps him feel relaxed and reduces stress.',
+        explanation: 'Dampak positif hobi: bersepeda membuat tubuh Damar kuat dan sehat (strong and healthy); membuat kue membuat Salsa bahagia dan lebih kreatif (happy and more creative); bermain gitar membuat Bima rileks dan mengurangi stres (relaxed and reduces stress).'
+      },
+      {
+        id: 10,
+        stage: 1,
+        stimulusId: 's4',
+        type: 'mc_complex',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Deskripsi teman baru',
+        stimulusShort: 'Teks bacaan tentang teman baru',
+        indikator: 'Disajikan teks deskriptif, peserta didik dapat memilih informasi tentang identitas dan keluarga teman baru.',
+        prompt: 'Which THREE pieces of information about Farah\'s identity and family are mentioned in the text?',
+        instruction: 'Centang tepat 3 jawaban yang benar!',
+        requiredCount: 3,
+        options: [
+          { key: 'A', text: 'Her nickname is Farah and she is twelve years old.' },
+          { key: 'B', text: 'She has two elder brothers named Rafa and Dito.' },
+          { key: 'C', text: 'Her father works as a nurse at the hospital.' },
+          { key: 'D', text: 'She lives on Jalan Semeru, Lumajang.' }
+        ],
+        correct: ['A', 'B', 'D'],
+        explanation: 'Pernyataan A, B, dan D sesuai dengan teks (nama panggilan Farah usia 12 tahun, memiliki 2 kakak laki-laki Rafa & Dito, tinggal di Jalan Semeru Lumajang). C salah karena ayahnya adalah guru (teacher), sedangkan ibunya yang perawat (nurse).'
+      },
+      {
+        id: 11,
+        stage: 1,
+        stimulusId: 's4',
+        type: 'mc_complex',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Pernyataan benar tentang tokoh',
+        stimulusShort: 'Teks bacaan tentang teman baru',
+        indikator: 'Disajikan teks deskriptif, peserta didik dapat mengidentifikasi pernyataan yang sesuai dengan isi teks.',
+        prompt: 'Select THREE statements that are TRUE according to the text about Farah!',
+        instruction: 'Centang tepat 3 pernyataan yang sesuai dengan teks!',
+        requiredCount: 3,
+        options: [
+          { key: 'A', text: 'Farah is the youngest child in her family.' },
+          { key: 'B', text: 'She has short curly blonde hair.' },
+          { key: 'C', text: 'She enjoys taking photographs of flowers and scenery.' },
+          { key: 'D', text: 'She is a polite and cheerful student.' }
+        ],
+        correct: ['A', 'C', 'D'],
+        explanation: 'Pernyataan A (anak bungsu), C (hobi fotografi bunga & pemandangan), dan D (ceria dan sopan) benar. B salah karena Farah berambut hitam panjang lurus (long straight black hair).'
+      },
+      {
+        id: 12,
+        stage: 1,
+        stimulusId: 's4',
+        type: 'mc_complex',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        level: 'L3 (C4)',
+        levelGroup: 'L3',
+        materi: 'Penggunaan pronoun',
+        stimulusShort: 'Teks bacaan tentang teman baru',
+        indikator: 'Disajikan teks deskriptif, peserta didik dapat menganalisis penggunaan kata ganti (pronoun) dalam kalimat.',
+        prompt: 'Analyze the sentences below from the text. Which TWO sentences correctly use object pronouns (kata ganti objek)?',
+        instruction: 'Centang tepat 2 kalimat yang mengandung object pronoun (seperti them, her, him, us)!',
+        requiredCount: 2,
+        options: [
+          { key: 'A', text: 'She often helps them clean the house on weekends.' },
+          { key: 'B', text: 'Her favorite hobby is photography.' },
+          { key: 'C', text: 'Many classmates like being friends with her.' },
+          { key: 'D', text: 'Farah is twelve years old.' }
+        ],
+        correct: ['A', 'C'],
+        explanation: 'Pada kalimat A terdapat object pronoun "them" (mengacu pada keluarganya). Pada kalimat C terdapat object pronoun "her" setelah preposisi "with" (mengacu pada Farah). Kata "Her" pada kalimat B adalah possessive adjective.'
+      },
+      {
+        id: 13,
+        stage: 1,
+        stimulusId: 's5',
+        type: 'mc_complex',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Ciri fisik seseorang',
+        stimulusShort: 'Teks bacaan tentang teman yang hobi memancing',
+        indikator: 'Disajikan teks deskriptif, peserta didik dapat memilih ciri-ciri fisik seseorang dengan tepat.',
+        prompt: 'Which THREE options describe Gilang\'s physical appearance?',
+        instruction: 'Centang tepat 3 ciri fisik Gilang sesuai teks!',
+        requiredCount: 3,
+        options: [
+          { key: 'A', text: 'He has an athletic body.' },
+          { key: 'B', text: 'He is honest and hardworking.' },
+          { key: 'C', text: 'He has tan skin.' },
+          { key: 'D', text: 'He has curly short hair.' }
+        ],
+        correct: ['A', 'C', 'D'],
+        explanation: 'Ciri fisik (physical appearance) Gilang adalah tubuh atletis (athletic body), kulit sawo matang (tan skin), dan rambut pendek keriting (curly short hair). Opsi B adalah sifat/kepribadian.'
+      },
+      {
+        id: 14,
+        stage: 1,
+        stimulusId: 's5',
+        type: 'mc_complex',
+        typeLabel: 'Pilihan Ganda Kompleks',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Karakter dan sifat seseorang',
+        stimulusShort: 'Teks bacaan tentang teman yang hobi memancing',
+        indikator: 'Disajikan teks deskriptif, peserta didik dapat menentukan karakteristik kepribadian tokoh.',
+        prompt: 'Which THREE statements show Gilang\'s personality traits (sifat/kepribadian)?',
+        instruction: 'Centang tepat 3 karakteristik kepribadian Gilang!',
+        requiredCount: 3,
+        options: [
+          { key: 'A', text: 'He is honest and never cheats on tests.' },
+          { key: 'B', text: 'He is helpful to friends in Math lessons.' },
+          { key: 'C', text: 'He usually wears a casual polo shirt and sneakers.' },
+          { key: 'D', text: 'He is hardworking and calm when fishing.' }
+        ],
+        correct: ['A', 'B', 'D'],
+        explanation: 'Sifat/kepribadian Gilang meliputi jujur (honest), suka menolong (helpful), pekerja keras (hardworking), dan tenang (calm). Opsi C mendeskripsikan pakaian yang dikenakan.'
+      },
+      {
+        id: 15,
+        stage: 1,
+        stimulusId: 's5',
+        type: 'matching',
+        typeLabel: 'Menjodohkan',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Karakteristik dan fisik tokoh',
+        stimulusShort: 'Teks bacaan tentang teman yang hobi memancing',
+        indikator: 'Disajikan teks deskriptif, peserta didik dapat menjodohkan aspek karakteristik dan fisik dengan bukti teks yang sesuai.',
+        prompt: 'Match each aspect of Gilang (1–4) with the correct textual evidence (A–E)!',
+        instruction: 'Pilih pasangan bukti kalimat (A–E) yang tepat untuk setiap aspek di sebelah kiri.',
+        leftItems: [
+          { id: '1', text: '1. Good characteristics' },
+          { id: '2', text: '2. Gilang\'s weakness' },
+          { id: '3', text: '3. Physical appearance' },
+          { id: '4', text: '4. Gilang\'s hobby' }
+        ],
+        rightOptions: [
+          { key: 'A', text: 'A. On Sunday mornings, he goes fishing with his uncle at the lake.' },
+          { key: 'B', text: 'B. He is honest, hardworking, and helpful.' },
+          { key: 'C', text: 'C. Sometimes he is impatient when stuck in traffic.' },
+          { key: 'D', text: 'D. He usually wears a casual polo shirt and sneakers.' },
+          { key: 'E', text: 'E. He has tan skin, curly short hair, and a bright smile.' }
+        ],
+        correctMap: { '1': 'B', '2': 'C', '3': 'E', '4': 'A' },
+        explanation: '1-B (Sifat baik: jujur, pekerja keras, suka menolong), 2-C (Kelemahan: tidak sabar saat macet), 3-E (Ciri fisik: kulit sawo matang, rambut keriting pendek), 4-A (Hobi: memancing di danau pada Minggu pagi).'
+      },
+
+      // --- STAGE 2: DELICIOUS FOOD & RECIPES (16 - 20) ---
+      {
+        id: 16,
+        stage: 2,
+        stimulusId: 's6',
+        type: 'true_false',
+        typeLabel: 'Benar / Salah',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Deskripsi makanan dan minuman',
+        stimulusShort: 'Teks bacaan tentang makanan dan minuman favorit',
+        indikator: 'Disajikan teks deskriptif makanan, peserta didik dapat menentukan kebenaran pernyataan terkait isi teks.',
+        prompt: 'Decide whether each statement below is TRUE or FALSE based on the text!',
+        instruction: 'Klik tombol True atau False untuk masing-masing pernyataan.',
+        statements: [
+          { id: '1', text: '1. Pisang goreng has a crispy outside and a soft, sweet inside.', correct: true },
+          { id: '2', text: '2. Soto ayam is served with spicy tomato sauce and French fries.', correct: false },
+          { id: '3', text: '3. Es jeruk tastes sweet and slightly sour, making it refreshing.', correct: true }
+        ],
+        explanation: '1) True (bagian luar renyah, dalam lembut dan manis). 2) False (soto ayam disajikan dengan suwiran ayam, soun, telur rebus, dan nasi). 3) True (es jeruk terasa manis sedikit asam dan menyegarkan).'
+      },
+      {
+        id: 17,
+        stage: 2,
+        stimulusId: 's7',
+        type: 'true_false',
+        typeLabel: 'Benar / Salah',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Klasifikasi makanan, minuman, dan snack',
+        stimulusShort: 'Gambar berbagai jenis makanan dan minuman',
+        indikator: 'Disajikan gambar, peserta didik dapat menilai kebenaran pengelompokan jenis makanan dan minuman.',
+        prompt: 'Look at the Pelangi Canteen Menu Board. Decide whether each classification statement is TRUE or FALSE!',
+        instruction: 'Klik tombol True atau False sesuai gambar menu!',
+        statements: [
+          { id: '1', text: '1. Chicken noodle and soto ayam belong to main food (dishes).', correct: true },
+          { id: '2', text: '2. Mineral water and hot chocolate are classified as drinks.', correct: true },
+          { id: '3', text: '3. Banana chips and pudding are categorized as drinks.', correct: false }
+        ],
+        explanation: '1) True (Chicken noodle dan soto ayam adalah makanan utama). 2) True (Mineral water dan hot chocolate adalah minuman). 3) False (Banana chips dan pudding adalah snack/dessert, bukan minuman).'
+      },
+      {
+        id: 18,
+        stage: 2,
+        stimulusId: 's8',
+        type: 'true_false',
+        typeLabel: 'Benar / Salah',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Bahan dalam resep makanan',
+        stimulusShort: 'Teks resep fruit salad',
+        indikator: 'Disajikan teks resep, peserta didik dapat mengevaluasi ketepatan takaran bahan yang tertera.',
+        prompt: 'Evaluate the ingredient measurements in the recipe. Are these statements TRUE or FALSE?',
+        instruction: 'Periksa takaran bahan pada resep di sebelah kiri, lalu pilih True atau False!',
+        statements: [
+          { id: '1', text: '1. We need five tablespoons of tamarind paste for the sauce.', correct: false },
+          { id: '2', text: '2. Red bird\'s eye chilies are optional ingredients in this recipe.', correct: true },
+          { id: '3', text: '3. The recipe requires 150 grams of palm sugar and ½ cup of roasted peanuts.', correct: true }
+        ],
+        explanation: '1) False (resep membutuhkan 2 tablespoons tamarind paste, bukan 5). 2) True (tertulis "3 red bird\'s eye chilies (optional)"). 3) True (takaran palm sugar 150 grams dan roasted peanuts ½ cup sesuai resep).'
+      },
+      {
+        id: 19,
+        stage: 2,
+        stimulusId: 's8',
+        type: 'true_false',
+        typeLabel: 'Benar / Salah',
+        level: 'L3 (C4)',
+        levelGroup: 'L3',
+        materi: 'Alat memasak dalam resep',
+        stimulusShort: 'Teks resep fruit salad',
+        indikator: 'Disajikan teks resep, peserta didik dapat menentukan alat-alat yang dibutuhkan berdasarkan langkah pembuatan.',
+        prompt: 'Analyze the cooking steps in the recipe. Decide whether each statement about the cooking tools is TRUE or FALSE!',
+        instruction: 'Analisis alat masak yang digunakan pada langkah-langkah resep!',
+        statements: [
+          { id: '1', text: '1. We need a mortar and pestle to grind the chilies and roasted peanuts.', correct: true },
+          { id: '2', text: '2. A sharp knife and cutting board are unnecessary to slice the fruits.', correct: false },
+          { id: '3', text: '3. We need a large serving bowl to place the sliced fruits.', correct: true }
+        ],
+        explanation: '1) True (Langkah 1: "using a mortar and pestle"). 2) False (Langkah 3: pisau tajam dan talenan sangat diperlukan untuk mengiris buah). 3) True (Langkah 4: "Place the sliced fruits in a large serving bowl").'
+      },
+      {
+        id: 20,
+        stage: 2,
+        stimulusId: 's8',
+        type: 'true_false',
+        typeLabel: 'Benar / Salah',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Kalimat perintah dalam resep',
+        stimulusShort: 'Teks resep fruit salad',
+        indikator: 'Disajikan teks resep, peserta didik dapat mengidentifikasi kalimat perintah (imperative sentence) dengan tepat.',
+        prompt: 'Identify whether each sentence from the recipe is an IMPERATIVE SENTENCE (kalimat perintah)!',
+        instruction: 'Pilih True jika kalimat tersebut adalah kalimat perintah (diawali kata kerja dasar/Verb 1), dan False jika bukan.',
+        statements: [
+          { id: '1', text: '1. "Add the palm sugar and tamarind paste, then mix them well."', correct: true },
+          { id: '2', text: '2. "Slice all the peeled fruits into bite-sized pieces."', correct: true },
+          { id: '3', text: '3. "It is very healthy to eat fresh fruits every day."', correct: false }
+        ],
+        explanation: '1) True (diawali kata kerja perintah "Add"). 2) True (diawali kata kerja perintah "Slice"). 3) False (kalimat pernyataan/declarative sentence yang diawali subjek "It").'
+      },
+
+      // --- STAGE 3: MY COZY HOME & NOTICES (21 - 25) ---
+      {
+        id: 21,
+        stage: 3,
+        stimulusId: 's9',
+        type: 'matching',
+        typeLabel: 'Menjodohkan',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Posisi ruangan di dalam rumah',
+        stimulusShort: 'Teks bacaan tentang bagian rumah Rossa',
+        indikator: 'Disajikan teks deskripsi rumah, peserta didik dapat menjodohkan posisi ruangan dengan benar.',
+        prompt: 'Match the position of each room in Rossa\'s house (1–4) with the correct room (A–E)!',
+        instruction: 'Pilih ruangan yang tepat (A–E) sesuai denah teks rumah Rossa.',
+        leftItems: [
+          { id: '1', text: '1. Rossa\'s parents\' bedroom is across from...' },
+          { id: '2', text: '2. Rossa\'s bedroom is next to...' },
+          { id: '3', text: '3. The dining room is beside...' },
+          { id: '4', text: '4. The laundry room is behind...' }
+        ],
+        rightOptions: [
+          { key: 'A', text: 'A. The bathroom' },
+          { key: 'B', text: 'B. The living room' },
+          { key: 'C', text: 'C. The kitchen' },
+          { key: 'D', text: 'D. Her parents\' bedroom' },
+          { key: 'E', text: 'E. The front yard' }
+        ],
+        correctMap: { '1': 'B', '2': 'D', '3': 'C', '4': 'A' },
+        explanation: '1-B (Parents\' bedroom di seberang living room), 2-D (Rossa\'s bedroom di sebelah parents\' bedroom), 3-C (Dining room di samping kitchen), 4-A (Laundry room di belakang bathroom).'
+      },
+      {
+        id: 22,
+        stage: 3,
+        stimulusId: 's9',
+        type: 'matching',
+        typeLabel: 'Menjodohkan',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Bentuk jamak benda (plural nouns)',
+        stimulusShort: 'Teks bacaan tentang bagian rumah Rossa',
+        indikator: 'Disajikan teks deskripsi rumah, peserta didik dapat menentukan bentuk plural noun yang tepat untuk benda-benda rumah.',
+        prompt: 'Match the singular nouns (1–4) with their correct plural forms (A–E)!',
+        instruction: 'Pasangkan kata benda tunggal di kiri dengan bentuk jamaknya (plural) yang benar di kanan.',
+        leftItems: [
+          { id: '1', text: '1. Armchair' },
+          { id: '2', text: '2. Bookshelf' },
+          { id: '3', text: '3. Coffee table' },
+          { id: '4', text: '4. Window' }
+        ],
+        rightOptions: [
+          { key: 'A', text: 'A. Coffees table' },
+          { key: 'B', text: 'B. Bookshelves' },
+          { key: 'C', text: 'C. Armchairs' },
+          { key: 'D', text: 'D. Windows' },
+          { key: 'E', text: 'E. Coffee tables' }
+        ],
+        correctMap: { '1': 'C', '2': 'B', '3': 'E', '4': 'D' },
+        explanation: '1-C (Armchair → Armchairs), 2-B (Bookshelf berakhiran -f berubah menjadi -ves → Bookshelves), 3-E (Coffee table → Coffee tables), 4-D (Window → Windows).'
+      },
+      {
+        id: 23,
+        stage: 3,
+        stimulusId: 's9',
+        type: 'essay',
+        typeLabel: 'Uraian',
+        level: 'L2 (C3)',
+        levelGroup: 'L2',
+        materi: 'Aktivitas merawat rumah',
+        stimulusShort: 'Teks bacaan tentang bagian rumah Rossa',
+        indikator: 'Disajikan teks deskripsi rumah, peserta didik dapat menjelaskan aktivitas yang dilakukan anggota keluarga dalam merawat rumah.',
+        prompt: 'What activities do Rossa\'s family members do to take care of their house? Explain clearly!',
+        instruction: 'Jelaskan tugas/aktivitas ayah, ibu, serta Rossa dan kakaknya dalam merawat rumah.',
+        placeholder: 'Contoh: Father waters the plants, mother sweeps...',
+        keywordGroups: [
+          ['water', 'waters', 'plants', 'flowers'],
+          ['sweep', 'sweeps', 'porch'],
+          ['clean', 'windows', 'mop', 'floors']
+        ],
+        rubric: '1) Father waters the plants. 2) Mother sweeps the front porch. 3) Rossa and her brother clean the windows and mop the floors.',
+        explanation: 'Dalam paragraf 1 dijelaskan: Ayah menyiram tanaman (waters the plants), Ibu menyapu teras depan (sweeps the front porch), serta Rossa dan kakaknya membersihkan jendela dan mengepel lantai (clean the windows and mop the floors).'
+      },
+      {
+        id: 24,
+        stage: 3,
+        stimulusId: 's9',
+        type: 'essay',
+        typeLabel: 'Uraian',
+        level: 'L1 (C2)',
+        levelGroup: 'L1',
+        materi: 'Benda di dalam ruangan',
+        stimulusShort: 'Teks bacaan tentang bagian rumah Rossa',
+        indikator: 'Disajikan teks deskripsi rumah, peserta didik dapat menyebutkan benda-benda yang ada di dalam ruang tamu.',
+        prompt: 'Mention at least FOUR things available in Rossa\'s living room based on the text!',
+        instruction: 'Sebutkan minimal 4 benda yang ada di ruang tamu (living room) dalam bahasa Inggris.',
+        placeholder: 'Contoh: There are a sofa, two armchairs...',
+        keywordGroups: [
+          ['sofa'],
+          ['armchair', 'armchairs'],
+          ['table', 'coffee table'],
+          ['bookshelf', 'television', 'tv']
+        ],
+        rubric: 'Benda di ruang tamu: a sofa, two armchairs, a round coffee table, a tall bookshelf, and a wall-mounted television.',
+        explanation: 'Berdasarkan paragraf 2, benda-benda di dalam ruang tamu Rossa adalah: a sofa, two armchairs, a round coffee table, a tall bookshelf, dan a wall-mounted television.'
+      },
+      {
+        id: 25,
+        stage: 3,
+        stimulusId: 's10',
+        type: 'essay',
+        typeLabel: 'Uraian',
+        level: 'L3 (C5)',
+        levelGroup: 'L3',
+        materi: 'Instruksi dan rambu petunjuk',
+        stimulusShort: 'Gambar stiker dan pemberitahuan',
+        indikator: 'Disajikan gambar stiker dan rambu, peserta didik dapat mengartikan makna gambar dan membuat kalimat instruksi terkait.',
+        prompt: 'Explain the meaning of Picture 1 and Picture 2, then create one imperative sentence (kalimat instruksi/larangan) for EACH picture!',
+        instruction: 'Tuliskan arti/makna masing-masing gambar dan buatlah 1 kalimat perintah/larangan (imperative) untuk Gambar 1 dan Gambar 2.',
+        placeholder: 'Picture 1 means... Imperative: Don\'t...\nPicture 2 means... Imperative: Keep...',
+        keywordGroups: [
+          ['food', 'drink', 'eat', 'eating', 'drinking'],
+          ['don\'t', 'do not', 'no'],
+          ['clean', 'trash', 'rubbish', 'garbage', 'bin'],
+          ['keep', 'put', 'throw']
+        ],
+        rubric: 'Picture 1: Larangan makan & minum di lab komputer. Kalimat instruksi: "Do not eat or drink in the computer lab!"\nPicture 2: Imbauan menjaga kebersihan kelas & membuang sampah di tempatnya. Kalimat instruksi: "Keep our classroom clean and throw the trash in the bin!"',
+        explanation: 'Gambar 1 berarti larangan makan dan minum di ruang lab komputer (Imperative: "Do not bring food or drinks into the computer lab!"). Gambar 2 berarti perintah menjaga kebersihan kelas dan membuang sampah ke tempat sampah (Imperative: "Please keep the classroom clean and put your trash in the bin!").'
+      }
+    ];
+
+    /* =========================================================================
+       4. STATE APLIKASI & AVATAR
+       ========================================================================= */
+    const AVATARS = [
+      { id: 'boy1', emoji: '🧑‍🎓', label: 'Leo' },
+      { id: 'girl1', emoji: '👩‍🎓', label: 'Nadia' },
+      { id: 'explorer', emoji: '🧭', label: 'Scout' },
+      { id: 'owl', emoji: '🦉', label: 'Professor' }
+    ];
+
+    let appState = {
+      studentName: '',
+      avatar: AVATARS[0],
+      mode: 'practice', // 'practice' | 'exam'
+      currentIdx: 0, // 0..24
+      answers: {}, // { qId: userAnswer }
+      checked: {}, // { qId: { scoreRatio: 0..1, isCorrect: bool, xp: int } }
+      totalXp: 0,
+      timerSeconds: 60 * 60,
+      timerInterval: null
+    };
+
+    /* =========================================================================
+       5. INISIALISASI HALAMAN & KOMPONEN DASHBOARD
+       ========================================================================= */
+    window.onload = function () {
+      renderAvatarSelector();
+      renderKisiKisiTable();
+      updateDashboardStats();
+    };
+
+    function renderAvatarSelector() {
+      const container = document.getElementById('avatarSelector');
+      container.innerHTML = AVATARS.map((av) => {
+        const isSelected = appState.avatar.id === av.id;
+        return `
+          <button type="button" onclick="selectAvatar('${av.id}')"
+            class="p-2 rounded-xl border-2 flex flex-col items-center justify-center transition ${
+              isSelected
+                ? 'border-blue-500 bg-blue-50 shadow-sm scale-105'
+                : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
+            }">
+            <span class="text-2xl">${av.emoji}</span>
+            <span class="text-[11px] font-bold text-slate-700 mt-0.5">${av.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectAvatar(id) {
+      playSfx('click');
+      const found = AVATARS.find((a) => a.id === id);
+      if (found) {
+        appState.avatar = found;
+        renderAvatarSelector();
+      }
+    }
+
+    function selectMode(mode) {
+      playSfx('click');
+      appState.mode = mode;
+      const pBtn = document.getElementById('modePracticeBtn');
+      const eBtn = document.getElementById('modeExamBtn');
+      if (mode === 'practice') {
+        pBtn.className = 'p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 text-left transition';
+        eBtn.className = 'p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 text-left transition';
+      } else {
+        eBtn.className = 'p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50 text-amber-900 text-left transition';
+        pBtn.className = 'p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 text-left transition';
+      }
+    }
+
+    function renderKisiKisiTable() {
+      const tbody = document.getElementById('kisiKisiTableBody');
+      tbody.innerHTML = QUESTIONS.map((q) => `
+        <tr class="hover:bg-indigo-50/40">
+          <td class="p-2.5 border border-slate-200 text-center font-bold text-slate-800">${q.id}</td>
+          <td class="p-2.5 border border-slate-200 font-semibold text-slate-700">${q.materi}</td>
+          <td class="p-2.5 border border-slate-200 text-slate-600">${q.stimulusShort}</td>
+          <td class="p-2.5 border border-slate-200 text-slate-700">${q.indikator}</td>
+          <td class="p-2.5 border border-slate-200 text-center font-bold text-indigo-700">${q.level}</td>
+          <td class="p-2.5 border border-slate-200 text-center font-semibold text-slate-700">${q.typeLabel}</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateDashboardStats() {
+      const stageConfigs = [
+        { stage: 1, start: 1, end: 15, total: 15 },
+        { stage: 2, start: 16, end: 20, total: 5 },
+        { stage: 3, start: 21, end: 25, total: 5 }
+      ];
+
+      stageConfigs.forEach((cfg) => {
+        let done = 0;
+        for (let i = cfg.start; i <= cfg.end; i++) {
+          if (isQuestionAnswered(i)) done++;
+        }
+        const pct = Math.round((done / cfg.total) * 100);
+        document.getElementById(`progTextStage${cfg.stage}`).textContent = `${done} / ${cfg.total}`;
+        document.getElementById(`progBarStage${cfg.stage}`).style.width = `${pct}%`;
+
+        const badge = document.getElementById(`badgeStage${cfg.stage}`);
+        if (done === cfg.total) {
+          badge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs';
+          badge.textContent = '🏅 Selesai!';
+        } else if (done > 0) {
+          badge.className = 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs';
+          badge.textContent = '⏳ Berjalan';
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-500 font-bold text-xs';
+          badge.textContent = '🔒 Belum Selesai';
+        }
+      });
+    }
+
+    /* =========================================================================
+       6. NAVIGASI GAME & TIMER
+       ========================================================================= */
+    function startGame(startQuestionNumber = 1) {
+      playSfx('click');
+      const inputName = document.getElementById('studentNameInput').value.trim();
+      appState.studentName = inputName || 'Petualang Kelas 7';
+      appState.currentIdx = Math.max(0, Math.min(24, startQuestionNumber - 1));
+
+      // Switch View
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+
+      // Player Info
+      document.getElementById('playerAvatarDisplay').textContent = appState.avatar.emoji;
+      document.getElementById('playerNameDisplay').textContent = appState.studentName;
+
+      const modeBadge = document.getElementById('modeBadgeDisplay');
+      const xpBadge = document.getElementById('headerXpBadge');
+      const timerBadge = document.getElementById('headerTimerBadge');
+
+      if (appState.mode === 'practice') {
+        modeBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+        modeBadge.textContent = '🧭 Practice Quest';
+        xpBadge.classList.remove('hidden');
+        xpBadge.classList.add('flex');
+        timerBadge.classList.add('hidden');
+        stopTimer();
+      } else {
+        modeBadge.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+        modeBadge.textContent = '🏆 PSAS Challenge';
+        xpBadge.classList.add('hidden');
+        timerBadge.classList.remove('hidden');
+        timerBadge.classList.add('flex');
+        startTimer();
+      }
+
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (appState.timerSeconds <= 0) appState.timerSeconds = 60 * 60;
+      updateTimerDisplay();
+      appState.timerInterval = setInterval(() => {
+        appState.timerSeconds--;
+        updateTimerDisplay();
+        if (appState.timerSeconds <= 0) {
+          stopTimer();
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (appState.timerInterval) {
+        clearInterval(appState.timerInterval);
+        appState.timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(appState.timerSeconds / 60);
+      const secs = appState.timerSeconds % 60;
+      document.getElementById('headerTimerValue').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function goHomeConfirm() {
+      if (document.getElementById('quizView').classList.contains('hidden')) {
+        showDashboard();
+        return;
+      }
+      openCustomDialog({
+        icon: '🗺️',
+        title: 'Kembali ke Peta Misi?',
+        message: 'Jawabanmu tetap tersimpan. Kamu bisa melanjutkan latihan kapan saja dari Peta Misi.',
+        buttons: [
+          { label: 'Batal', className: 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm', onClick: closeCustomDialog },
+          {
+            label: 'Ke Peta Misi',
+            className: 'btn-game btn-primary px-4 py-2 rounded-xl text-white font-bold text-sm',
+            onClick: () => {
+              closeCustomDialog();
+              showDashboard();
+            }
+          }
+        ]
+      });
+    }
+
+    function showDashboard() {
+      stopTimer();
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      updateDashboardStats();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetAndGoHome() {
+      playSfx('click');
+      appState.answers = {};
+      appState.checked = {};
+      appState.totalXp = 0;
+      appState.timerSeconds = 60 * 60;
+      document.getElementById('headerXpValue').textContent = '0 XP';
+      showDashboard();
+    }
+
+    /* =========================================================================
+       7. RENDER SOAL & INTERAKSI JAWABAN (6 TIPE SOAL)
+       ========================================================================= */
+    function renderQuestion() {
+      const q = QUESTIONS[appState.currentIdx];
+      const stim = STIMULI[q.stimulusId];
+
+      // Update Header Info
+      const stageNames = {
+        1: 'Stage 1: About Me, Hobbies & Friends (Soal 1–15)',
+        2: 'Stage 2: Delicious Food & Recipes (Soal 16–20)',
+        3: 'Stage 3: My Cozy Home & Notices (Soal 21–25)'
+      };
+      document.getElementById('stageTitleDisplay').textContent = stageNames[q.stage];
+      document.getElementById('currentQNumText').textContent = q.id;
+      document.getElementById('quizProgressBar').style.width = `${(q.id / 25) * 100}%`;
+      document.getElementById('currentLevelBadge').textContent = q.level;
+      document.getElementById('answeredCountMini').textContent = countAnsweredQuestions();
+
+      // Update Stimulus
+      document.getElementById('stimulusBadge').textContent = stim.badge;
+      document.getElementById('stimulusTitle').textContent = stim.title;
+      document.getElementById('stimulusContent').innerHTML = stim.html;
+
+      // Update Soal
+      document.getElementById('questionTypeBadge').textContent = q.typeLabel;
+      document.getElementById('kisiMateriText').textContent = q.materi;
+      document.getElementById('kisiIndikatorShort').textContent = `Level: ${q.level}`;
+      document.getElementById('questionNumberCircle').textContent = q.id;
+      document.getElementById('questionPrompt').textContent = q.prompt;
+      document.getElementById('questionInstruction').textContent = q.instruction;
+
+      // Render Input Jawaban sesuai tipe
+      const area = document.getElementById('answerArea');
+      area.innerHTML = '';
+
+      if (q.type === 'mc') {
+        renderMultipleChoice(q, area);
+      } else if (q.type === 'mc_complex') {
+        renderMultipleChoiceComplex(q, area);
+      } else if (q.type === 'true_false') {
+        renderTrueFalse(q, area);
+      } else if (q.type === 'matching') {
+        renderMatching(q, area);
+      } else if (q.type === 'short') {
+        renderShortAnswer(q, area);
+      } else if (q.type === 'essay') {
+        renderEssay(q, area);
+      }
+
+      // Atur tombol Check & Feedback Box
+      const practiceRow = document.getElementById('practiceCheckRow');
+      const feedbackBox = document.getElementById('feedbackBox');
+
+      if (appState.mode === 'practice') {
+        practiceRow.classList.remove('hidden');
+        if (appState.checked[q.id]) {
+          showFeedbackForQuestion(q, appState.checked[q.id]);
+        } else {
+          feedbackBox.classList.add('hidden');
+        }
+      } else {
+        practiceRow.classList.add('hidden');
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Tombol Prev / Next
+      document.getElementById('prevBtn').disabled = appState.currentIdx === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      if (appState.currentIdx === QUESTIONS.length - 1) {
+        nextBtn.textContent = '🏁 Selesai & Lihat Rapor';
+        nextBtn.className = 'btn-game btn-success px-5 py-2.5 rounded-xl text-white font-bold text-sm';
+      } else {
+        nextBtn.textContent = 'Selanjutnya →';
+        nextBtn.className = 'btn-game btn-primary px-5 py-2.5 rounded-xl text-white font-bold text-sm';
+      }
+    }
+
+    // --- A. Pilihan Ganda (MC) ---
+    function renderMultipleChoice(q, container) {
+      const selected = appState.answers[q.id] || null;
+      q.options.forEach((opt) => {
+        const isSel = selected === opt.key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3.5 rounded-2xl border-2 transition flex items-center gap-3 ${
+          isSel
+            ? 'border-blue-600 bg-blue-50 text-blue-950 shadow-sm'
+            : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl font-game font-bold text-sm flex items-center justify-center shrink-0 ${
+            isSel ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'
+          }">${opt.key}</span>
+          <span class="text-sm sm:text-base font-semibold">${opt.text}</span>
+        `;
+        btn.onclick = () => {
+          playSfx('click');
+          appState.answers[q.id] = opt.key;
+          delete appState.checked[q.id];
+          renderQuestion();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // --- B. Pilihan Ganda Kompleks (Checkbox) ---
+    function renderMultipleChoiceComplex(q, container) {
+      const selectedArr = Array.isArray(appState.answers[q.id]) ? appState.answers[q.id] : [];
+      q.options.forEach((opt) => {
+        const isChecked = selectedArr.includes(opt.key);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-3.5 rounded-2xl border-2 transition flex items-center gap-3 ${
+          isChecked
+            ? 'border-indigo-600 bg-indigo-50 text-indigo-950 shadow-sm'
+            : 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border-2 flex items-center justify-center font-bold text-sm shrink-0 ${
+            isChecked ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-slate-300 bg-white text-transparent'
+          }">✓</span>
+          <span class="text-xs font-extrabold text-slate-400">${opt.key}.</span>
+          <span class="text-sm sm:text-base font-semibold">${opt.text}</span>
+        `;
+        btn.onclick = () => {
+          playSfx('click');
+          let current = Array.isArray(appState.answers[q.id]) ? [...appState.answers[q.id]] : [];
+          if (current.includes(opt.key)) {
+            current = current.filter((k) => k !== opt.key);
+          } else {
+            current.push(opt.key);
+          }
+          appState.answers[q.id] = current;
+          delete appState.checked[q.id];
+          renderQuestion();
+        };
+        container.appendChild(btn);
+      });
+
+      const counterNote = document.createElement('div');
+      counterNote.className = 'text-xs font-bold text-slate-500 pt-1';
+      counterNote.textContent = `Terpilih: ${selectedArr.length} dari ${q.requiredCount} opsi yang diminta.`;
+      container.appendChild(counterNote);
+    }
+
+    // --- C. Benar / Salah (True / False Table) ---
+    function renderTrueFalse(q, container) {
+      const currentMap = appState.answers[q.id] || {};
+      const tableWrap = document.createElement('div');
+      tableWrap.className = 'overflow-hidden rounded-2xl border-2 border-slate-200';
+
+      let rowsHtml = q.statements.map((st) => {
+        const val = currentMap[st.id]; // true | false | undefined
+        return `
+          <tr class="border-b border-slate-200 last:border-none bg-white">
+            <td class="p-3.5 text-sm font-semibold text-slate-700">${st.text}</td>
+            <td class="p-2.5 text-center w-24">
+              <button type="button" onclick="setTrueFalse(${q.id}, '${st.id}', true)"
+                class="w-full py-2 px-2 rounded-xl font-bold text-xs border-2 transition ${
+                  val === true
+                    ? 'bg-emerald-600 border-emerald-600 text-white shadow-sm'
+                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-emerald-50'
+                }">TRUE</button>
+            </td>
+            <td class="p-2.5 text-center w-24">
+              <button type="button" onclick="setTrueFalse(${q.id}, '${st.id}', false)"
+                class="w-full py-2 px-2 rounded-xl font-bold text-xs border-2 transition ${
+                  val === false
+                    ? 'bg-rose-600 border-rose-600 text-white shadow-sm'
+                    : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-rose-50'
+                }">FALSE</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      tableWrap.innerHTML = `
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-xs font-extrabold text-slate-600 uppercase">
+              <th class="p-3">Statement (Pernyataan)</th>
+              <th class="p-3 text-center">True</th>
+              <th class="p-3 text-center">False</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+      container.appendChild(tableWrap);
+    }
+
+    function setTrueFalse(qId, stId, boolVal) {
+      playSfx('click');
+      if (!appState.answers[qId]) appState.answers[qId] = {};
+      appState.answers[qId][stId] = boolVal;
+      delete appState.checked[qId];
+      renderQuestion();
+    }
+
+    // --- D. Menjodohkan (Matching Dropdown) ---
+    function renderMatching(q, container) {
+      const currentMap = appState.answers[q.id] || {};
+      q.leftItems.forEach((item) => {
+        const chosen = currentMap[item.id] || '';
+        const row = document.createElement('div');
+        row.className = 'p-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5';
+
+        const optionsHtml = [
+          `<option value="">-- Pilih Pasangan (A–E) --</option>`,
+          ...q.rightOptions.map(
+            (ro) => `<option value="${ro.key}" ${chosen === ro.key ? 'selected' : ''}>${ro.text}</option>`
+          )
+        ].join('');
+
+        row.innerHTML = `
+          <div class="font-bold text-sm text-slate-800 sm:w-1/2">${item.text}</div>
+          <div class="sm:w-1/2">
+            <select onchange="setMatching(${q.id}, '${item.id}', this.value)"
+              class="w-full p-2.5 rounded-xl border-2 ${
+                chosen ? 'border-purple-500 bg-purple-50 text-purple-950' : 'border-slate-300 bg-white text-slate-700'
+              } text-xs sm:text-sm font-semibold focus:outline-none">
+              ${optionsHtml}
+            </select>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function setMatching(qId, leftId, rightKey) {
+      playSfx('click');
+      if (!appState.answers[qId]) appState.answers[qId] = {};
+      if (rightKey) {
+        appState.answers[qId][leftId] = rightKey;
+      } else {
+        delete appState.answers[qId][leftId];
+      }
+      delete appState.checked[qId];
+      renderQuestion();
+    }
+
+    // --- E. Isian Singkat (Short Answer) ---
+    function renderShortAnswer(q, container) {
+      const val = appState.answers[q.id] || '';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = val;
+      input.placeholder = q.placeholder || 'Ketik jawaban singkat...';
+      input.className = 'w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none font-bold text-base text-slate-800 bg-slate-50';
+      input.oninput = (e) => {
+        appState.answers[q.id] = e.target.value;
+        delete appState.checked[q.id];
+        document.getElementById('answeredCountMini').textContent = countAnsweredQuestions();
+      };
+      container.appendChild(input);
+    }
+
+    // --- F. Uraian (Essay) ---
+    function renderEssay(q, container) {
+      const val = appState.answers[q.id] || '';
+      const textarea = document.createElement('textarea');
+      textarea.rows = 4;
+      textarea.value = val;
+      textarea.placeholder = q.placeholder || 'Tuliskan jawaban uraianmu di sini...';
+      textarea.className = 'w-full p-4 rounded-2xl border-2 border-slate-300 focus:border-blue-500 focus:outline-none font-medium text-sm sm:text-base text-slate-800 bg-slate-50 leading-relaxed';
+      textarea.oninput = (e) => {
+        appState.answers[q.id] = e.target.value;
+        delete appState.checked[q.id];
+        document.getElementById('answeredCountMini').textContent = countAnsweredQuestions();
+      };
+      container.appendChild(textarea);
+    }
+
+    /* =========================================================================
+       8. SISTEM PENILAIAN (GRADING ENGINE) & FEEDBACK PRACTICE MODE
+       ========================================================================= */
+    function evaluateQuestion(q) {
+      const ans = appState.answers[q.id];
+
+      if (q.type === 'mc') {
+        if (!ans) return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+        const ok = ans === q.correct;
+        return { scoreRatio: ok ? 1 : 0, isCorrect: ok, status: ok ? 'correct' : 'wrong' };
+      }
+
+      if (q.type === 'mc_complex') {
+        if (!Array.isArray(ans) || ans.length === 0) {
+          return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+        }
+        let correctHits = 0;
+        let wrongHits = 0;
+        ans.forEach((k) => {
+          if (q.correct.includes(k)) correctHits++;
+          else wrongHits++;
+        });
+        const raw = Math.max(0, (correctHits - wrongHits * 0.5) / q.correct.length);
+        const ratio = Math.min(1, Number(raw.toFixed(2)));
+        const isPerfect = ratio === 1 && ans.length === q.correct.length;
+        return {
+          scoreRatio: ratio,
+          isCorrect: isPerfect,
+          status: isPerfect ? 'correct' : ratio > 0 ? 'partial' : 'wrong'
+        };
+      }
+
+      if (q.type === 'true_false') {
+        if (!ans || Object.keys(ans).length === 0) {
+          return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+        }
+        let correctCount = 0;
+        q.statements.forEach((st) => {
+          if (ans[st.id] === st.correct) correctCount++;
+        });
+        const ratio = Number((correctCount / q.statements.length).toFixed(2));
+        return {
+          scoreRatio: ratio,
+          isCorrect: ratio === 1,
+          status: ratio === 1 ? 'correct' : ratio > 0 ? 'partial' : 'wrong'
+        };
+      }
+
+      if (q.type === 'matching') {
+        if (!ans || Object.keys(ans).length === 0) {
+          return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+        }
+        let correctCount = 0;
+        q.leftItems.forEach((item) => {
+          if (ans[item.id] === q.correctMap[item.id]) correctCount++;
+        });
+        const ratio = Number((correctCount / q.leftItems.length).toFixed(2));
+        return {
+          scoreRatio: ratio,
+          isCorrect: ratio === 1,
+          status: ratio === 1 ? 'correct' : ratio > 0 ? 'partial' : 'wrong'
+        };
+      }
+
+      if (q.type === 'short') {
+        const clean = (ans || '').trim().toLowerCase();
+        if (!clean) return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+        const matched = q.acceptedKeywords.some((kw) => clean.includes(kw));
+        return {
+          scoreRatio: matched ? 1 : 0,
+          isCorrect: matched,
+          status: matched ? 'correct' : 'wrong'
+        };
+      }
+
+      if (q.type === 'essay') {
+        const clean = (ans || '').trim().toLowerCase();
+        if (!clean) return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+        let matchedGroups = 0;
+        q.keywordGroups.forEach((grp) => {
+          if (grp.some((kw) => clean.includes(kw))) matchedGroups++;
+        });
+        const ratio = Number((matchedGroups / q.keywordGroups.length).toFixed(2));
+        return {
+          scoreRatio: ratio,
+          isCorrect: ratio >= 0.75,
+          status: ratio >= 0.75 ? 'correct' : ratio > 0 ? 'partial' : 'wrong'
+        };
+      }
+
+      return { scoreRatio: 0, isCorrect: false, status: 'empty' };
+    }
+
+    function checkCurrentAnswer() {
+      const q = QUESTIONS[appState.currentIdx];
+      const evalRes = evaluateQuestion(q);
+
+      if (evalRes.status === 'empty') {
+        playSfx('wrong');
+        openCustomDialog({
+          icon: '✍️',
+          title: 'Jawaban Masih Kosong',
+          message: 'Silakan pilih atau tuliskan jawabanmu terlebih dahulu sebelum memeriksa jawaban!',
+          buttons: [
+            { label: 'Siap, Mengerti!', className: 'btn-game btn-primary px-5 py-2 rounded-xl text-white font-bold text-sm', onClick: closeCustomDialog }
+          ]
+        });
+        return;
+      }
+
+      const earnedXp = Math.round(evalRes.scoreRatio * 40);
+      appState.checked[q.id] = { ...evalRes, xp: earnedXp };
+
+      // Hitung ulang total XP
+      appState.totalXp = Object.values(appState.checked).reduce((acc, item) => acc + (item.xp || 0), 0);
+      document.getElementById('headerXpValue').textContent = `${appState.totalXp} XP`;
+
+      if (evalRes.status === 'correct') playSfx('correct');
+      else if (evalRes.status === 'partial') playSfx('partial');
+      else playSfx('wrong');
+
+      showFeedbackForQuestion(q, appState.checked[q.id]);
+    }
+
+    function showFeedbackForQuestion(q, result) {
+      const box = document.getElementById('feedbackBox');
+      const header = document.getElementById('feedbackHeader');
+      const xpBadge = document.getElementById('feedbackXpEarned');
+      const expEl = document.getElementById('feedbackExplanation');
+      const rubEl = document.getElementById('feedbackRubric');
+
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-amber-50', 'border-amber-300', 'text-amber-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950');
+
+      if (result.status === 'correct') {
+        box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        header.innerHTML = '<span>🎉</span><span>Hebat! Jawabanmu Tepat!</span>';
+      } else if (result.status === 'partial') {
+        box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        header.innerHTML = '<span>💡</span><span>Bagus! Sebagian Jawaban Sudah Benar</span>';
+      } else {
+        box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
+        header.innerHTML = '<span>🧐</span><span>Kurang Tepat, Yuk Pelajari Pembahasannya!</span>';
+      }
+
+      xpBadge.textContent = `+${result.xp} XP`;
+      expEl.innerHTML = `<strong>Pembahasan:</strong> ${q.explanation}`;
+
+      if (q.rubric) {
+        rubEl.classList.remove('hidden');
+        rubEl.innerHTML = `<strong>📋 Kunci Jawaban & Rubrik Penilaian:</strong><br/>${q.rubric.replace(/\n/g, '<br/>')}`;
+      } else if (q.sampleAnswer) {
+        rubEl.classList.remove('hidden');
+        rubEl.innerHTML = `<strong>🔑 Kunci Jawaban:</strong> ${q.sampleAnswer}`;
+      } else {
+        rubEl.classList.add('hidden');
+      }
+    }
+
+    function navigateQuestion(delta) {
+      playSfx('click');
+      const target = appState.currentIdx + delta;
+      if (target >= 0 && target < QUESTIONS.length) {
+        appState.currentIdx = target;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (target >= QUESTIONS.length) {
+        finishQuizConfirm();
+      }
+    }
+
+    function jumpToQuestion(idx) {
+      playSfx('click');
+      appState.currentIdx = idx;
+      closeNavDrawer();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function isQuestionAnswered(qId) {
+      const ans = appState.answers[qId];
+      if (!ans) return false;
+      if (typeof ans === 'string') return ans.trim().length > 0;
+      if (Array.isArray(ans)) return ans.length > 0;
+      if (typeof ans === 'object') return Object.keys(ans).length > 0;
+      return false;
+    }
+
+    function countAnsweredQuestions() {
+      return QUESTIONS.filter((q) => isQuestionAnswered(q.id)).length;
+    }
+
+    /* =========================================================================
+       9. MODAL PETA NOMOR, KISI-KISI & DIALOG KUSTOM
+       ========================================================================= */
+    function openNavDrawer() {
+      playSfx('click');
+      const grid = document.getElementById('navGridButtons');
+      grid.innerHTML = QUESTIONS.map((q, idx) => {
+        const isCurrent = idx === appState.currentIdx;
+        const checkedInfo = appState.checked[q.id];
+        const answered = isQuestionAnswered(q.id);
+
+        let btnClass = 'bg-slate-100 border-slate-300 text-slate-700';
+        if (isCurrent) {
+          btnClass = 'bg-blue-600 border-blue-700 text-white scale-105 shadow';
+        } else if (checkedInfo) {
+          btnClass = checkedInfo.status === 'correct'
+            ? 'bg-emerald-500 border-emerald-600 text-white'
+            : 'bg-amber-400 border-amber-500 text-amber-950';
+        } else if (answered) {
+          btnClass = 'bg-emerald-500 border-emerald-600 text-white';
+        }
+
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="py-2.5 rounded-xl border-2 font-game font-bold text-sm transition ${btnClass}">
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('navDrawerModal').classList.remove('hidden');
+    }
+
+    function closeNavDrawer() {
+      document.getElementById('navDrawerModal').classList.add('hidden');
+    }
+
+    function openKisiKisiModal() {
+      playSfx('click');
+      document.getElementById('kisiKisiModal').classList.remove('hidden');
+    }
+
+    function closeKisiKisiModal() {
+      document.getElementById('kisiKisiModal').classList.add('hidden');
+    }
+
+    function openCustomDialog({ icon, title, message, buttons }) {
+      document.getElementById('dialogIcon').textContent = icon || '💬';
+      document.getElementById('dialogTitle').textContent = title || 'Informasi';
+      document.getElementById('dialogMessage').textContent = message || '';
+      const btnContainer = document.getElementById('dialogButtons');
+      btnContainer.innerHTML = '';
+      buttons.forEach((b) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b.label;
+        btn.className = b.className;
+        btn.onclick = b.onClick;
+        btnContainer.appendChild(btn);
+      });
+      document.getElementById('customDialogModal').classList.remove('hidden');
+    }
+
+    function closeCustomDialog() {
+      document.getElementById('customDialogModal').classList.add('hidden');
+    }
+
+    /* =========================================================================
+       10. PENYELESAIAN & RENDER RAPOR ANALISIS HASIL
+       ========================================================================= */
+    function finishQuizConfirm() {
+      playSfx('click');
+      const answered = countAnsweredQuestions();
+      const unanswered = 25 - answered;
+      const msg = unanswered > 0
+        ? `Kamu sudah menjawab ${answered} dari 25 soal (masih ada ${unanswered} soal belum diisi). Yakin ingin mengakhiri latihan dan melihat rapor hasil?`
+        : 'Hebat! Semua 25 soal sudah terisi. Selesaikan misi sekarang untuk melihat nilai dan analisis belajarmu?';
+
+      openCustomDialog({
+        icon: '🏁',
+        title: 'Selesaikan Misi PSAS 1?',
+        message: msg,
+        buttons: [
+          { label: 'Lanjut Mengerjakan', className: 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm', onClick: closeCustomDialog },
+          {
+            label: 'Ya, Lihat Rapor!',
+            className: 'btn-game btn-success px-5 py-2 rounded-xl text-white font-bold text-sm',
+            onClick: () => {
+              closeCustomDialog();
+              finishQuiz();
+            }
+          }
+        ]
+      });
+    }
+
+    function finishQuiz() {
+      stopTimer();
+      playSfx('fanfare');
+
+      let totalRatioSum = 0;
+      let fullCorrectCount = 0;
+
+      const levelStats = {
+        L1: { label: 'L1 • Pengetahuan & Pemahaman (C1–C2)', sum: 0, count: 0 },
+        L2: { label: 'L2 • Aplikasi (C3)', sum: 0, count: 0 },
+        L3: { label: 'L3 • Penalaran (C4–C6)', sum: 0, count: 0 }
+      };
+
+      const stageStats = {
+        1: { label: 'Stage 1: About Me, Hobbies & Friends (1–15)', sum: 0, count: 0, color: 'bg-sky-500' },
+        2: { label: 'Stage 2: Delicious Food & Recipes (16–20)', sum: 0, count: 0, color: 'bg-amber-500' },
+        3: { label: 'Stage 3: My Cozy Home & Notices (21–25)', sum: 0, count: 0, color: 'bg-emerald-500' }
+      };
+
+      const evaluations = QUESTIONS.map((q) => {
+        const res = evaluateQuestion(q);
+        totalRatioSum += res.scoreRatio;
+        if (res.isCorrect) fullCorrectCount++;
+
+        levelStats[q.levelGroup].sum += res.scoreRatio;
+        levelStats[q.levelGroup].count += 1;
+
+        stageStats[q.stage].sum += res.scoreRatio;
+        stageStats[q.stage].count += 1;
+
+        return { q, res };
+      });
+
+      const finalScore = Math.round((totalRatioSum / QUESTIONS.length) * 100);
+      const totalXp = Math.round(totalRatioSum * 40);
+
+      // Switch View
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      // Populate Header Rapor
+      document.getElementById('resultAvatar').textContent = appState.avatar.emoji;
+      document.getElementById('resultStudentName').textContent = appState.studentName;
+      document.getElementById('resultFinalScore').textContent = finalScore;
+      document.getElementById('resultTotalXp').textContent = `${totalXp} XP`;
+      document.getElementById('resultCorrectSummary').textContent = `${fullCorrectCount} / 25 Soal Tuntas Sempurna`;
+
+      let rank = 'Gelar: Rising English Learner 🌱';
+      let stars = '⭐⭐';
+      if (finalScore >= 90) {
+        rank = 'Gelar: Legendary English Champion 👑';
+        stars = '⭐⭐⭐⭐⭐';
+      } else if (finalScore >= 80) {
+        rank = 'Gelar: Master English Explorer 🏅';
+        stars = '⭐⭐⭐⭐';
+      } else if (finalScore >= 70) {
+        rank = 'Gelar: Skilled Adventurer ⚔️';
+        stars = '⭐⭐⭐';
+      }
+      document.getElementById('resultRankTitle').textContent = rank;
+      document.getElementById('resultStars').textContent = stars;
+
+      // Render Cognitive Chart
+      const cogContainer = document.getElementById('cognitiveChartContainer');
+      cogContainer.innerHTML = Object.entries(levelStats).map(([key, st]) => {
+        const pct = st.count > 0 ? Math.round((st.sum / st.count) * 100) : 0;
+        const barColor = key === 'L1' ? 'bg-blue-500' : key === 'L2' ? 'bg-indigo-500' : 'bg-purple-600';
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-700">
+              <span>${st.label} (${st.count} soal)</span>
+              <span class="text-indigo-700">${pct}%</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Stage Chart
+      const stgContainer = document.getElementById('stageChartContainer');
+      stgContainer.innerHTML = Object.values(stageStats).map((st) => {
+        const pct = st.count > 0 ? Math.round((st.sum / st.count) * 100) : 0;
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs sm:text-sm font-bold text-slate-700">
+              <span>${st.label}</span>
+              <span class="text-slate-800">${pct}%</span>
+            </div>
+            <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${st.color} rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Review List
+      const revContainer = document.getElementById('reviewListContainer');
+      revContainer.innerHTML = evaluations.map(({ q, res }) => {
+        const badgeStyle = res.status === 'correct'
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+          : res.status === 'partial'
+            ? 'bg-amber-100 text-amber-800 border-amber-300'
+            : 'bg-rose-100 text-rose-800 border-rose-300';
+        const badgeLabel = res.status === 'correct'
+          ? '✅ Tepat'
+          : res.status === 'partial'
+            ? `⚠️ Sebagian (${Math.round(res.scoreRatio * 100)}%)`
+            : '❌ Perlu Review';
+
+        const userAnsText = formatUserAnswerForReview(q, appState.answers[q.id]);
+        const keyText = formatCorrectKeyForReview(q);
+
+        return `
+          <div class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-800 text-white font-game font-bold text-xs">Soal ${q.id}</span>
+                <span class="text-xs font-bold text-slate-600">${q.typeLabel} • ${q.level}</span>
+              </div>
+              <span class="px-3 py-0.5 rounded-full border text-xs font-extrabold ${badgeStyle}">${badgeLabel}</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">${q.prompt}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                <span class="font-bold text-slate-500 block mb-0.5">Jawabanmu:</span>
+                <span class="font-semibold text-slate-800">${userAnsText}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                <span class="font-bold text-emerald-700 block mb-0.5">Kunci / Rubrik:</span>
+                <span class="font-semibold text-emerald-950">${keyText}</span>
+              </div>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed pt-1"><strong>Pembahasan:</strong> ${q.explanation}</p>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatUserAnswerForReview(q, ans) {
+      if (!ans) return '<em class="text-slate-400">(Tidak dijawab)</em>';
+      if (q.type === 'mc') {
+        const opt = q.options.find((o) => o.key === ans);
+        return opt ? `${opt.key}. ${opt.text}` : ans;
+      }
+      if (q.type === 'mc_complex') {
+        if (!Array.isArray(ans) || ans.length === 0) return '<em class="text-slate-400">(Tidak dijawab)</em>';
+        return ans.join(', ');
+      }
+      if (q.type === 'true_false') {
+        return q.statements.map((st) => `No.${st.id}: ${ans[st.id] === undefined ? '-' : ans[st.id] ? 'TRUE' : 'FALSE'}`).join(' | ');
+      }
+      if (q.type === 'matching') {
+        return q.leftItems.map((it) => `${it.id}→${ans[it.id] || '-'}`).join(', ');
+      }
+      return String(ans);
+    }
+
+    function formatCorrectKeyForReview(q) {
+      if (q.type === 'mc') {
+        const opt = q.options.find((o) => o.key === q.correct);
+        return opt ? `${opt.key}. ${opt.text}` : q.correct;
+      }
+      if (q.type === 'mc_complex') {
+        return q.correct.join(', ');
+      }
+      if (q.type === 'true_false') {
+        return q.statements.map((st) => `No.${st.id}: ${st.correct ? 'TRUE' : 'FALSE'}`).join(' | ');
+      }
+      if (q.type === 'matching') {
+        return Object.entries(q.correctMap).map(([k, v]) => `${k}→${v}`).join(', ');
+      }
+      if (q.type === 'short') return q.sampleAnswer;
+      if (q.type === 'essay') return q.rubric;
+      return '-';
+    }
+  </script>
+</body>
+</html>
